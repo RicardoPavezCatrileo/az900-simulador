@@ -36,8 +36,12 @@ def icono(x, y, n, t=40):
                   f'<mxGeometry x="{x}" y="{y}" width="{t}" height="{t}" as="geometry"/></mxCell>')
 
 
-def flecha(x1, y1, x2, y2, color, ancho=2.4):
+def flecha(x1, y1, x2, y2, color, ancho=2.4, rayas=False, doble=False):
     st = f"endArrow=block;endFill=1;endSize=4;html=1;strokeWidth={ancho};strokeColor={color};"
+    if rayas:
+        st += "dashed=1;dashPattern=6 4;"
+    if doble:
+        st += "startArrow=block;startFill=1;startSize=4;"
     celdas.append(f'<mxCell id="c{len(celdas)}" value="" style="{st}" edge="1" parent="1"><mxGeometry relative="1" '
                   f'as="geometry"><mxPoint x="{x1}" y="{y1}" as="sourcePoint"/><mxPoint x="{x2}" y="{y2}" '
                   f'as="targetPoint"/></mxGeometry></mxCell>')
@@ -273,6 +277,10 @@ ERR = ["No confundas Standard/Premium de la <b>cuenta</b> con Estándar/Premium 
        "La redundancia define la <b>durabilidad</b>, no el rendimiento."]
 caja(1294, 852, 374, 322, "<br>".join(f"<span style='color:{ROJO}'><b>✖</b></span> {t}" for t in ERR), tam=11.6,
      valin="top", pad=4)
+
+# Disk Storage (sección 1) ↔ sus tipos de disco (sección 4): línea punteada para recordar que van juntos
+flecha(1648, 527, 1648, 592, "#7a4fc4", ancho=2.6, rayas=True, doble=True)
+caja(1456, 546, 186, 22, "<b>van juntos: Disk Storage ↕</b>", tam=12, color="#7a4fc4", fondo="#ffffff", alin="right", valin="middle", pad=2)
 
 xml = (f'<mxfile host="az900-simulador" agent="tools/guia-storage-drawio.py"><diagram name="Guía Visual Azure Storage Account" '
        f'id="guia"><mxGraphModel dx="{W}" dy="{H}" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" '

@@ -44,7 +44,7 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 2. `draw.io.exe -x -f png -s 4 -o docs/guia-visual-azure-storage-A2.png docs/guia-visual-azure-storage.drawio` y `-x -f pdf -o docs/guia-visual-azure-storage.pdf …`
 
 - Si se retoca a mano en draw.io, volver a correr el script lo sobrescribe: pasar los cambios al script.
-- Versión 1.0: 27 nov 2026.
+- Versión 1.0: 27 nov 2026. 28 nov 2026: línea punteada morada (doble punta) entre Azure Disk Storage (sección 1) y la sección 4, con "van juntos: Disk Storage ↕".
 
 # Póster de la arquitectura de almacenamiento (`.drawio`)
 
