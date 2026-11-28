@@ -188,7 +188,7 @@ const EL=[
   p:"No están dentro del grupo de recursos de la app: miran todo desde arriba."},
  {id:"advisor",k:"nodo",a:4,cap:4,x:916,y:450,w:266,h:44,t:"Azure Advisor",s:"5: costo · seguridad · confiab. · rendim. · operación",
   q:"Recomendaciones personalizadas en 5 categorías: Costo, Seguridad, Confiabilidad, Excelencia operativa y Rendimiento.",
-  p:"Avisa, por ejemplo, si una VM está infrautilizada (bajar de tamaño) o si falta redundancia. Sus recomendaciones de costo también aparecen dentro de Cost Management (flecha punteada): Advisor dice QUÉ cambiar para gastar menos. Seguridad (viene de Defender for Cloud) incluye la RED de las VMs: restringir reglas de NSG abiertas a Internet, cerrar RDP/SSH, habilitar Just-in-Time; por eso SÍ recomienda ajustes de red de las VMs. No revisa la seguridad de Entra ID (usuarios, contraseñas).",pg:"56–58"},
+  p:"Avisa, por ejemplo, si una VM está infrautilizada (bajar de tamaño) o si falta redundancia. Sus recomendaciones de costo también aparecen dentro de Cost Management (flecha punteada): Advisor dice QUÉ cambiar para gastar menos. Seguridad (viene de Defender for Cloud, flecha punteada desde abajo) incluye la RED de las VMs: restringir reglas de NSG abiertas a Internet, cerrar RDP/SSH, habilitar Just-in-Time; por eso SÍ recomienda ajustes de red de las VMs. No revisa la seguridad de Entra ID (usuarios, contraseñas).",pg:"56–58"},
 
  // Capítulo 5: cómputo
  {id:"ss",k:"marco",cls:"solido",cap:5,x:560,y:376,w:280,h:66,t:"",
@@ -318,7 +318,7 @@ const EL=[
   p:"La cadena de conexión de SQL y el certificado HTTPS no quedan en el código: la app los lee de aquí."},
  {id:"defender",k:"nodo",a:4,cap:9,x:916,y:658,w:266,h:44,t:"Defender for Cloud",s:"postura · puntuación segura",
   q:"Evalúa la postura de seguridad, da la puntuación segura y protege cargas de trabajo (también híbridas).",
-  p:"Avisa, por ejemplo, si una VM tiene un puerto de administración abierto a Internet."},
+  p:"Avisa, por ejemplo, si una VM tiene un puerto de administración abierto a Internet. Sus recomendaciones de seguridad también aparecen en la pestaña Seguridad de Azure Advisor (flecha punteada): Defender las CALCULA; Advisor las junta con las de costo, confiabilidad y rendimiento. \"Puntuación segura\" o \"postura de seguridad\" → Defender for Cloud."},
 
  // Capítulo 10: gobierno y monitorización
  {id:"policy",k:"pill",a:5,cap:10,x:1006,y:211,w:200,h:16,t:"Azure Policy · ubicaciones permitidas",
@@ -395,6 +395,7 @@ const AR=[
  {id:"e_inet_ca",f:0,cap:8,d:[[470,60],[392,60]],lab:["inicia sesión",431,54]},
  {id:"e_tags_cost",f:5,cap:11,d:[[553,263],[553,250],[892,250],[892,784],[916,784]]},
  {id:"e_adv_cost",f:5,cap:11,cls:"rayas",d:[[1182,472],[1210,472],[1210,784],[1182,784]]},
+ {id:"e_def_adv",f:4,cap:9,cls:"rayas",d:[[916,680],[909,680],[909,472],[916,472]]},
  {id:"e_arm_rg",f:4,cap:4,d:[[1162,82],[1162,100],[864,100],[864,258]],lab:["despliega el grupo de recursos",870,126,"start"]},
  {id:"e_repo_pipe",f:4,cap:4,d:[[1034,178],[1064,178]]},
  {id:"e_pipe_arm",f:4,cap:4,d:[[1192,158],[1192,82]],lab:["envía a Resource Manager",1186,122,"end"]}
@@ -431,7 +432,7 @@ const FLUJOS=[
    "Si cae toda la región, los datos siguen existiendo en la secundaria tras el failover. Con RA-GRS se podrían leer sin esperar al failover.",
    "SQL Database y Storage son PaaS: Microsoft administra la plataforma; tú, los datos y el acceso."]},
  {id:"gobierno",n:"Gobierno y costos",
-  ids:["arm","e_arm_rg","tools","rg","mg","sub","policy","rbac","lock","tags","e_tags_cost","budget","cost","appi","advisor","e_adv_cost","gov","monitor","logs","e_be_mon","alertas","e_al_logic","logic","sh","defender","be","vma1","vma2","vma3","arc","e_arc_gov","files","adds","onprem"],
+  ids:["arm","e_arm_rg","tools","rg","mg","sub","policy","rbac","lock","tags","e_tags_cost","budget","cost","appi","advisor","e_adv_cost","e_def_adv","gov","monitor","logs","e_be_mon","alertas","e_al_logic","logic","sh","defender","be","vma1","vma2","vma3","arc","e_arc_gov","files","adds","onprem"],
   pasos:["Una plantilla ARM/Bicep despliega todo el grupo de recursos de forma repetible.",
    "Azure Policy asignada en el grupo de administración se hereda: nadie crea recursos fuera de las regiones permitidas (efecto Deny).",
    "RBAC da al equipo el rol Colaborador solo en rg-web, y un bloqueo CanNotDelete impide borrarlo, incluso al Propietario.",
