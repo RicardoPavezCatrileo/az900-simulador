@@ -166,5 +166,29 @@
     "opciones": ["Infraestructura como servicio (IaaS)", "Plataforma como servicio (PaaS)", "Software como servicio (SaaS)", "Nube híbrida"],
     "correcta": 1,
     "explicacion": "Azure SQL Database es PaaS: Microsoft gestiona el SO, los parches, los backups y la alta disponibilidad; tú solo pones el esquema y los datos. Trampa: SQL Server dentro de una VM sería IaaS (la pregunta lo descarta con \"sin desplegar en máquinas virtuales\"); no es SaaS porque sigues diseñando tu propia base de datos, no usas una aplicación terminada; y nube híbrida es un modelo de despliegue, no de servicio. Regla: base de datos administrada = PaaS; si va en una VM = IaaS."
+  },
+  {
+    "pregunta": "¿Cuál es el modelo de despliegue en la nube al que pertenece Microsoft Office 365?",
+    "opciones": ["SaaS (Software como Servicio)", "CASB (Broker de Seguridad de Acceso en la Nube)", "IaaS (Infraestructura como Servicio)", "PaaS (Plataforma como Servicio)"],
+    "correcta": 0,
+    "explicacion": "Office 365 (hoy Microsoft 365) es SaaS: usas la aplicación terminada y Microsoft administra todo lo demás; tú pones datos, usuarios y configuración. Trampa: PaaS es para que TÚ desarrolles tu app (App Service, Azure SQL); IaaS = VMs y redes; CASB es una herramienta de seguridad (Defender for Cloud Apps), no un modelo. Ojo: dice \"despliegue\" pero se refiere al modelo de SERVICIO (despliegue = pública, privada, híbrida)."
+  },
+  {
+    "pregunta": "Un ejemplo de ________________ es el escalado automático de una aplicación para asegurarse de que la aplicación tenga los recursos necesarios para satisfacer las demandas del cliente.",
+    "opciones": ["Distribución geográfica", "Agilidad", "Alta disponibilidad", "Elasticidad"],
+    "correcta": 3,
+    "explicacion": "Elasticidad = los recursos crecen y se achican SOLOS según la demanda (escalado automático). Trampa: alta disponibilidad = seguir funcionando aunque algo falle (zonas, SLA), no tener más capacidad para la demanda; agilidad = desplegar rápido; distribución geográfica = estar en muchas regiones. Regla: 'automático según la demanda' → elasticidad; 'aunque falle' → alta disponibilidad."
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes afirmaciones describe mejor una arquitectura de nube híbrida?",
+    "opciones": ["Una arquitectura que opera exclusivamente en la nube y no requiere hardware local", "Una arquitectura que no puede integrarse con servicios como Microsoft Azure", "Una arquitectura que combina y utiliza servicios de nube públicos y privados", "Una arquitectura diseñada exclusivamente para cargas de trabajo gubernamentales que requieren altos niveles de seguridad"],
+    "correcta": 2,
+    "explicacion": "Híbrida = pública + privada (o local) conectadas, compartiendo datos y aplicaciones. Trampa: 'exclusivamente en la nube, sin hardware local' es la nube PÚBLICA, lo contrario de híbrida (si no hay parte local, no hay nada que combinar). Regla: palabras absolutas ('exclusivamente', 'solo') casi nunca van con híbrida."
+  },
+  {
+    "pregunta": "¿Qué significa 'economía de escala'?",
+    "opciones": ["Realizar un gasto inmediato en productos o servicios y recibir la facturación al instante, permitiendo deducir dicho gasto en la factura fiscal del mismo año", "Facilitar los precios de recursos y servicios de manera detallada, permitiendo al usuario prever el gasto a incurrir en un periodo de facturación específico, basado en el uso proyectado", "La habilidad de realizar operaciones de manera más eficiente o a un menor coste por unidad, a medida que la escala de operación aumenta", "Invertir anticipadamente en infraestructura física, para posteriormente deducir dicho gasto de las facturas fiscales en un periodo de tiempo extendido"],
+    "correcta": 2,
+    "explicacion": "Economía de escala: a mayor tamaño, menor costo por unidad; Microsoft compra a escala gigante y traslada parte del ahorro al cliente. Trampas (todas son conceptos reales con otro nombre): gasto inmediato deducible el mismo año = OpEx; prever el gasto con precios detallados = previsibilidad; invertir antes en hardware y deducir en años = CapEx. Regla: 'escala' → tamaño → más barato por unidad."
   }
 ]

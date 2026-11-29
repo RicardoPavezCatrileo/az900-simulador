@@ -154,5 +154,11 @@
     "opciones": ["Regiones", "Zonas de disponibilidad", "Pares de regiones", "Grupos de recursos"],
     "correcta": 3,
     "explicacion": "Regiones, zonas de disponibilidad y pares de regiones son infraestructura FÍSICA: lugares reales donde están los centros de datos (región = área con uno o más centros de datos; zona = centros de datos separados dentro de la región, con energía, refrigeración y red propias; par de regiones = dos regiones emparejadas para recuperación ante desastres, como Brazil South → South Central US). El grupo de recursos es organización LÓGICA: una carpeta para ordenar recursos dentro de la jerarquía de administración (grupo de administración → suscripción → grupo de recursos → recurso). Regla: si es un LUGAR, es infraestructura global; si es una forma de ORDENAR o administrar, no. Trampa: el grupo de recursos tiene una región (donde guarda sus metadatos), pero eso no lo vuelve infraestructura, y puede contener recursos de otras regiones (PDF págs. 33–44)."
+  },
+  {
+    "pregunta": "¿Cuál es el componente organizativo de Azure que vincula una cuenta de facturación con el entorno Azure?",
+    "opciones": ["Microsoft Entra ID", "Subscripción", "Grupo de recursos", "Grupo de administración"],
+    "correcta": 1,
+    "explicacion": "La SUSCRIPCIÓN es la unidad de facturación: une la cuenta de facturación (quién paga) con los recursos; también es límite de acceso y de cuotas. Trampa: el grupo de administración agrupa suscripciones para aplicar Policy y RBAC en cascada, pero NO factura (gobierna); el grupo de recursos agrupa por ciclo de vida; Entra ID es identidad. Regla: 'facturación' → suscripción; 'varias suscripciones / gobierno' → grupo de administración."
   }
 ]
