@@ -130,5 +130,11 @@
     "opciones": ["Dos máquinas virtuales del mismo tamaño siempre tendrán el mismo costo mensual", "Una máquina virtual que permanece detenida y desasignada durante 30 días será eliminada automáticamente", "Las máquinas virtuales pueden redimensionarse automáticamente para gestionar el rendimiento del sistema", "Las máquinas virtuales eliminadas aún pueden generar cargos por almacenamiento"],
     "correcta": 3,
     "explicacion": "Una VM son varios recursos: cómputo, disco del SO, discos de datos, NIC e IP pública. Al eliminar la VM se va el cómputo, pero los discos administrados (y la IP pública) pueden quedar en el grupo de recursos si no marcaste \"eliminar con la VM\", y siguen cobrando. Trampas: el mismo tamaño no implica el mismo costo (región, horas, disco, licencia, modelo de compra y salida de datos: pregunta 19); Azure nunca borra recursos por inactividad (desasignada deja de cobrar el cómputo, pero los discos siguen cobrando); cambiar el tamaño (escalado vertical) lo haces tú y reinicia la VM: lo automático es el escalado horizontal con un Scale Set. Estados: encendida o detenida desde el SO = cobra cómputo + discos; detenida y desasignada = solo discos; eliminada con discos huérfanos = solo discos."
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes afirmaciones es correcta acerca de la funcionalidad de Cost Management en Azure? (Selecciona TRES respuestas)",
+    "opciones": ["Proporciona recomendaciones de Azure Advisor para optimizar y reducir costos", "Facilita la creación de presupuestos de costos para múltiples escenarios de implementación", "Ofrece la creación de presupuestos que ayudan a gestionar y monitorear los costos de manera proactiva", "Permite crear alertas para monitorear gastos inesperadamente elevados"],
+    "correcta": [0, 2, 3],
+    "explicacion": "Cost Management hace tres cosas con el gasto REAL: presupuestos (control proactivo), alertas (de presupuesto, de costo y de anomalías) y muestra las recomendaciones de costo de Azure Advisor. Trampa: \"presupuestos para múltiples escenarios de implementación\" suena bien, pero estimar escenarios antes de desplegar es la calculadora de precios (o TCO); un presupuesto se crea por ámbito (suscripción, grupo de recursos), no por escenario."
   }
 ]
