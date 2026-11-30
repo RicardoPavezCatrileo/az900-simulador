@@ -11,7 +11,7 @@ const ICONOS={
  vpngw:"networking/Virtual_Network_Gateways",ergw:"networking/Virtual_Network_Gateways",router:"networking/Local_Network_Gateways",
  er:"networking/ExpressRoute_Circuits",sql:"databases/SQL_Database",st:"storage/Storage_Accounts",st2:"storage/Storage_Accounts",
  files:"general/Storage_Azure_Files",entra:"other/Entra_Identity",mfa:"identity/Multi_Factor_Authentication",ca:"security/Conditional_Access",
- connect:"identity/Entra_Connect",adds:"general/Server_Farm",eds:"identity/Entra_Domain_Services",emp:"identity/Users",
+ pim:"identity/PIM",idp:"identity/Azure_AD_Identity_Protection",connect:"identity/Entra_Connect",adds:"general/Server_Farm",eds:"identity/Entra_Domain_Services",emp:"identity/Users",
  pe:"networking/Private_Endpoint",kv:"security/Key_Vaults",defender:"security/Azure_Defender",monitor:"management_governance/Monitor",
  logs:"analytics/Log_Analytics_Workspaces",appi:"devops/Application_Insights",alertas:"management_governance/Alerts",
  logic:"integration/Logic_Apps",sh:"general/Service_Health",cost:"general/Cost_Management",
@@ -107,7 +107,7 @@ const fuente=f=>/Mono|Consolas/.test(f)?"Consolas":"Segoe UI";
       }
     }
   }
-  // Ícono de Azure: grande y centrado a la derecha si caben los textos; si no, chico abajo a la derecha (junto al subtítulo)
+  // Ícono de Azure: grande y centrado a la derecha si caben los textos; si no, chico abajo a la derecha (junto al subtítulo) arriba (junto al título) o, en cajas angostas, como insignia sobre el borde
   function icono(id,hijos,ox,oy){
     // ICONOS_PAGINA (opcional, lo define el script del póster): íconos de esa página para sus cajas; si no, ICONOS para nodos y personas
     const e=POR_ID[id],pag=window.ICONOS_PAGINA;
@@ -120,7 +120,23 @@ const fuente=f=>/Mono|Consolas/.test(f)?"Consolas":"Segoe UI";
     let tam=Math.min(22,e.h-16);
     if(tam>=16&&13+ancho+8+tam+6<=e.w){hijos.push({x:e.x+ox+e.w-tam-6,y:e.y+oy+(e.h-tam)/2,w:tam,h:tam,st:img,v:""});return}
     tam=16;
-    if(e.h>=44&&13+sub+6+tam+5<=e.w)hijos.push({x:e.x+ox+e.w-tam-5,y:e.y+oy+e.h-tam-4,w:tam,h:tam,st:img,v:""});
+    if(e.h>=44&&13+sub+6+tam+5<=e.w){hijos.push({x:e.x+ox+e.w-tam-5,y:e.y+oy+e.h-tam-4,w:tam,h:tam,st:img,v:""});return}
+    // Si el subtítulo ocupa el ancho, chico arriba a la derecha, a la altura del título (si el título deja espacio)
+    const t=textos.find(t=>t.classList.contains("t"))||textos[0];
+    if(t){
+      const fs=parseFloat(getComputedStyle(t).fontSize),cy=+t.getAttribute("y")+oy-fs*.35;
+      for(tam of [16,14])if(13+largo(t)+6+tam+5<=e.w){hijos.push({x:e.x+ox+e.w-tam-5,y:Math.max(e.y+oy+3,cy-tam/2),w:tam,h:tam,st:img,v:""});return}
+    }
+    // Caja angosta: insignia sobre el borde superior derecho (fondo blanco, como las etiquetas IaaS/PaaS)
+    // (si a la derecha tapa un texto de otra pieza, p. ej. una etiqueta de flecha, va a la izquierda, junto a la franja)
+    tam=16;const by=e.y+oy-tam/2;let bx=e.x+ox+e.w-tam-10;
+    const sv=document.querySelector("body>svg"),R=sv.getBoundingClientRect(),k=W/R.width;
+    const tapa=x=>[...sv.querySelectorAll("text")].some(t=>{if(t.closest(`[data-dio="${id}"]`))return false;
+      const r=t.getBoundingClientRect(),a=(r.left-R.left)*k,b=(r.top-R.top)*k,c=(r.right-R.left)*k,d=(r.bottom-R.top)*k;
+      return r.width>0&&a<x+tam+3&&c>x-3&&b<by+tam+2&&d>by-2});
+    if(tapa(bx))bx=e.x+ox+12;
+    hijos.push({x:bx-3,y:by-2,w:tam+6,h:tam+4,st:"rounded=1;arcSize=30;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#c3cad5;strokeWidth=1;",v:""});
+    hijos.push({x:bx,y:by,w:tam,h:tam,st:img,v:""});
   }
   const arbol=[];recorrer(s,0,0,arbol);
   // Caja que encierra una lista de celdas (en coordenadas absolutas)

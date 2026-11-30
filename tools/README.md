@@ -33,8 +33,8 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 5. Borrar `_poster.html`.
 
 - Para la administración, lo mismo con `az104/administracion.html`, `tools/poster-administracion.js,tools/drawio-svg.js`, `az104/_poster.html` y su línea de arranque.
-- Los íconos se eligen en `ICONOS` (id de la pieza → archivo); se ponen grandes a la derecha si caben los textos, si no chicos abajo a la derecha, y si tampoco caben no se ponen (por eso las VMs no llevan).
-- Último `.drawio`: 29 nov 2026 (PIM e ID Protection en el tenant, sin ícono por el ancho). Antes, 28 nov 2026 (arquitectura, con los títulos "gobierna, no factura" / "aquí se factura" las 5 categorías de Advisor y la flecha Defender → Advisor; Advisor queda sin ícono porque el subtítulo ocupa el ancho). Antes, 27 nov 2026 (flecha Advisor → Cost Management y nota del service endpoint).
+- Los íconos se eligen en `ICONOS` (id de la pieza → archivo). Se prueban cuatro lugares, en orden: grande a la derecha si caben los textos; chico abajo a la derecha, junto al subtítulo; chico arriba a la derecha, junto al título; y, en cajas angostas, insignia con fondo blanco sobre el borde superior derecho (o el izquierdo, si a la derecha tapa el texto de otra pieza). Así toda pieza con ícono en `ICONOS` lo lleva.
+- Último `.drawio`: 30 nov 2026 (íconos en todas las piezas: se sumaron Front Door, Load Balancer, ER Gateway, Entra ID, MFA, PIM, ID Protection, Acceso condicional, Usuarios de Internet, Cloud Shell, ARM, Advisor, Alerta, ExpressRoute y Traffic Manager). Antes, 29 nov 2026 (PIM e ID Protection en el tenant, sin ícono por el ancho). Antes, 28 nov 2026 (arquitectura, con los títulos "gobierna, no factura" / "aquí se factura" las 5 categorías de Advisor y la flecha Defender → Advisor; Advisor queda sin ícono porque el subtítulo ocupa el ancho). Antes, 27 nov 2026 (flecha Advisor → Cost Management y nota del service endpoint).
 
 # Guía Visual Azure Storage Account (`.drawio`)
 
