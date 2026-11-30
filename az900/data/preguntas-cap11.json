@@ -136,5 +136,11 @@
     "opciones": ["Proporciona recomendaciones de Azure Advisor para optimizar y reducir costos", "Facilita la creación de presupuestos de costos para múltiples escenarios de implementación", "Ofrece la creación de presupuestos que ayudan a gestionar y monitorear los costos de manera proactiva", "Permite crear alertas para monitorear gastos inesperadamente elevados"],
     "correcta": [0, 2, 3],
     "explicacion": "Cost Management hace tres cosas con el gasto REAL: presupuestos (control proactivo), alertas (de presupuesto, de costo y de anomalías) y muestra las recomendaciones de costo de Azure Advisor. Trampa: \"presupuestos para múltiples escenarios de implementación\" suena bien, pero estimar escenarios antes de desplegar es la calculadora de precios (o TCO); un presupuesto se crea por ámbito (suscripción, grupo de recursos), no por escenario."
+  },
+  {
+    "pregunta": "¿El tráfico de datos entre los servicios de Azure dentro de la misma región de Azure siempre es gratuito?",
+    "opciones": ["Sí", "No"],
+    "correcta": 1,
+    "explicacion": "Aunque mucho tráfico dentro de una región no se cobra (p. ej., dentro de una misma VNet), no es SIEMPRE gratis: el peering entre VNets de la misma región se cobra por GB en ambos sentidos (entrada y salida), y los endpoints privados cobran por GB procesado. Trampa: \"siempre\" casi nunca es verdad en el examen. Regla de precios: entrada a Azure gratis; salida a Internet o a la red local, entre regiones y por peering, se cobra. No está en el PDF; sí en Microsoft Learn (precios de ancho de banda y de VNet)."
   }
 ]
