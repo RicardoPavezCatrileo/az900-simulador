@@ -160,5 +160,11 @@
     "opciones": ["Microsoft Entra ID", "Subscripción", "Grupo de recursos", "Grupo de administración"],
     "correcta": 1,
     "explicacion": "La SUSCRIPCIÓN es la unidad de facturación: une la cuenta de facturación (quién paga) con los recursos; también es límite de acceso y de cuotas. Trampa: el grupo de administración agrupa suscripciones para aplicar Policy y RBAC en cascada, pero NO factura (gobierna); el grupo de recursos agrupa por ciclo de vida; Entra ID es identidad. Regla: 'facturación' → suscripción; 'varias suscripciones / gobierno' → grupo de administración."
+  },
+  {
+    "pregunta": "¿Qué ejemplifica una cuenta de Azure Storage denominada storage10?",
+    "opciones": ["Una suscripción", "Un recurso", "Un grupo de recursos", "Un contenedor"],
+    "correcta": 1,
+    "explicacion": "La cuenta de almacenamiento es un recurso: una instancia de un servicio que creas (como una VM, una VNet o una base de datos). Jerarquía: grupo de administración → suscripción → grupo de recursos → recurso. Trampas: el grupo de recursos CONTIENE recursos (la cuenta vive dentro de uno), pero no es la cuenta; un contenedor de blobs vive DENTRO de la cuenta (cuenta → contenedor → blob); la suscripción está más arriba y factura."
   }
 ]
