@@ -96,7 +96,9 @@ const fuente=f=>/Mono|Consolas/.test(f)?"Consolas":"Segoe UI";
         else recorrer(e,dx,dy,dest);
       }else if(tag==="rect"){
         const c=rect(e,ox,oy,cs);
-        if(c.x===0&&c.y===0&&c.w===W&&c.h===H)continue;   // fondo blanco del póster
+        // Fondo blanco del póster: se conserva (bloqueado) para que la imagen exportada tenga el tamaño de la página
+        // (A2, igual que el póster de Chrome) y no se recorte al contenido
+        if(c.x===0&&c.y===0&&c.w===W&&c.h===H)c.st="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;locked=1;";
         dest.push(c);
       }else if(tag==="text")dest.push(texto(e,ox,oy,cs));
       else if(tag==="path")dest.push(linea(e,ox,oy,cs));
