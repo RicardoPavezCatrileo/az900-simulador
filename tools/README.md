@@ -51,9 +51,11 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 
 Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con el recorrido "Despliegue con IaC" encendido: `tools/poster-despliegue.js` se carga después de `poster-arquitectura.js` (y antes de `drawio-svg.js`), pone `flujo="iac"` (aparecen el repositorio y el pipeline, que en el póster normal no salen), cambia el título, numera en rojo las 8 piezas del recorrido (repositorio → pipeline → Entra ID → ARM/Bicep → RBAC → Policy → bloqueo → rg-web) y escribe la lista de pasos abajo. Para que quepa la lista, la hoja crece en proporción A2 a 1550×1096 y el mapa queda de su tamaño (sin `scale()`, que `drawio-svg.js` no entiende).
 
-1. `python tools/poster-pagina.py arquitectura.html tools/poster-arquitectura.js,tools/poster-despliegue.js _poster.html`
-2. PNG: `chrome --headless --hide-scrollbars --window-size=1550,1096 --force-device-scale-factor=4.532 --virtual-time-budget=8000 --screenshot=…` (7025×4967) → `docs/poster-despliegue-iac-A2.png`; SVG con `--dump-dom` y `poster-svg.py` como el de la arquitectura → `docs/poster-despliegue-iac-A2.svg`.
-3. `.drawio`: lo mismo con `tools/poster-arquitectura.js,tools/poster-despliegue.js,tools/drawio-svg.js`, `--window-size=1550,1096`, `poster-svg.py dom.html docs/despliegue-iac.drawio dioout`, y exportar con `-s 4.4` (con más pasa el límite de ~33,5 Mpx) a `docs/despliegue-iac-drawio-A2.png` y `docs/despliegue-iac-drawio.pdf`.
+**Salida única: `docs/despliegue-iac-drawio-A2.png`** (el usuario pidió no generar más versiones para ahorrar tokens: ni PNG de Chrome, ni SVG, ni PDF; el `.drawio` es intermedio y va a la carpeta temporal).
+
+1. `python tools/poster-pagina.py arquitectura.html tools/poster-arquitectura.js,tools/poster-despliegue.js,tools/drawio-svg.js _poster.html`
+2. `chrome --headless --window-size=1550,1096 --virtual-time-budget=8000 --dump-dom http://localhost:8000/_poster.html > dom.html` y `python tools/poster-svg.py dom.html <temp>/despliegue-iac.drawio dioout`
+3. `draw.io.exe -x -f png -s 4.4 -o docs/despliegue-iac-drawio-A2.png <temp>/despliegue-iac.drawio` (con más de 4.4 pasa el límite de ~33,5 Mpx). Borrar `_poster.html`.
 
 - Si cambia la arquitectura, regenerar también este póster. Primera versión: 2 dic 2026 (el usuario descartó un póster de despliegue con diseño propio: el flujo tiene que ir sobre el esqueleto de la arquitectura).
 
