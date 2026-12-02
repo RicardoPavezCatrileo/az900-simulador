@@ -1,12 +1,13 @@
+**Regla (2 dic 2026):** en `docs/` queda UN solo PNG por póster (el de draw.io con íconos cuando existe). No se generan PDF, SVG ni el PNG de Chrome de la arquitectura, y los `.drawio` son intermedios: van a la carpeta temporal. El usuario lo pidió para ahorrar tokens.
+
 # Póster A2 de la arquitectura
 
-PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardados en `docs/` (no se suben).
+Versión Chrome de `arquitectura.html` (7025×4966). **Ya no se guarda**: el póster que se usa es `docs/arquitectura-drawio-A2.png` (ver "Versión editable en draw.io"). Los pasos 1 y 4 siguen sirviendo para revisar.
 
 1. Generar la página del póster (cap. 11, modo claro, título y leyenda; fija identidad híbrida, GRS y las dos redes unidas por peering (`topo="hub"`; la flecha del peering lleva punta en los dos extremos), muestra Front Door y Traffic Manager, y pone las regiones con su color arriba a la derecha porque la fila de la leyenda de abajo no tiene espacio):
    `python tools/poster-pagina.py arquitectura.html tools/poster-arquitectura.js _poster.html`
 2. PNG con Chrome headless (sin `--hide-scrollbars` salen barras de desplazamiento):
    `chrome --headless --hide-scrollbars --window-size=1372,970 --force-device-scale-factor=5.12 --screenshot=… http://localhost:8000/_poster.html`
-3. SVG: `chrome --headless --dump-dom … > dom.html`, luego `python tools/poster-svg.py dom.html docs/poster-arquitectura-A2.svg`. Después quitar los atributos `fill="var(...)"` y pasar los `color(srgb r g b / a)` de los rellenos de región a `rgba()`.
 4. Borrar `_poster.html`.
 
 - Si el PNG está abierto en un visor, `cp` falla con "Permission denied"; `Copy-Item -Force` de PowerShell sí lo reemplaza.
@@ -17,7 +18,7 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 `az104/administracion.html` ("Quién administra qué y desde dónde") usa el mismo proceso, con su script y su línea de arranque:
 
 1. `python tools/poster-pagina.py az104/administracion.html tools/poster-administracion.js az104/_poster.html "dibujar();aplicar();panelInicio();"` (la página va en `az104/` para que carguen `../assets/`).
-2. PNG y SVG igual que arriba, con `http://localhost:8000/az104/_poster.html`, guardados como `docs/poster-administracion-A2.png` y `.svg`.
+2. PNG igual que arriba, con `http://localhost:8000/az104/_poster.html`, guardado como `docs/poster-administracion-A2.png` (único archivo; sin SVG).
 3. Borrar `az104/_poster.html`.
 
 - Último póster: 24 nov 2026 (portales, tenant de Entra ID, jerarquía de recursos con IAM, bloqueo y Policy, la oficina con Entra Connect, la línea roja Entra │ RBAC y las 5 personas con su rol mínimo).
@@ -28,8 +29,8 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 
 1. `python tools/poster-pagina.py arquitectura.html tools/poster-arquitectura.js,tools/drawio-svg.js _poster.html`
 2. `chrome --headless --virtual-time-budget=8000 --window-size=1372,970 --dump-dom http://localhost:8000/_poster.html > dom.html`
-3. `python tools/poster-svg.py dom.html docs/arquitectura.drawio dioout`
-4. Exportar con draw.io Desktop (`%LOCALAPPDATA%\Programs\draw.io\draw.io.exe`): `-x -f png -s 5 -o docs/arquitectura-drawio-A2.png docs/arquitectura.drawio` y `-x -f pdf -o docs/arquitectura-drawio.pdf docs/arquitectura.drawio`.
+3. `python tools/poster-svg.py dom.html <temp>/arquitectura.drawio dioout`
+4. Exportar con draw.io Desktop (`%LOCALAPPDATA%\Programs\draw.io\draw.io.exe`): `-x -f png -s 5 -o docs/arquitectura-drawio-A2.png <temp>/arquitectura.drawio` (único archivo).
 5. Borrar `_poster.html`.
 
 - Para la administración, lo mismo con `az104/administracion.html`, `tools/poster-administracion.js,tools/drawio-svg.js`, `az104/_poster.html` y su línea de arranque.
@@ -41,8 +42,8 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 
 `tools/guia-storage-drawio.py` escribe el `.drawio` directamente (no sale de una página), con el diseño que el usuario dibujó (`docs/Guía visual de Azure Storage Account.png`): 1 servicios (Table, Queue, Blob con tipos y niveles, Files dentro de la cuenta; Disk afuera, como disco administrado), 2 tipos de cuenta, 3 tipos de datos y acceso, 4 tipos de disco, 5 redundancia (LRS a RA-GZRS con cilindros), niveles de acceso y errores comunes. Se corrigieron 4 errores de ese dibujo: niveles solo en Block blobs, secundaria de GZRS = LRS, NFS solo en Premium y Disk fuera de la cuenta. A2 horizontal (1684×1190), íconos de `img/lib/azure2/…`, Segoe UI y Consolas.
 
-1. `python tools/guia-storage-drawio.py docs/guia-visual-azure-storage.drawio`
-2. `draw.io.exe -x -f png -s 4 -o docs/guia-visual-azure-storage-A2.png docs/guia-visual-azure-storage.drawio` y `-x -f pdf -o docs/guia-visual-azure-storage.pdf …`
+1. `python tools/guia-storage-drawio.py <temp>/guia-visual-azure-storage.drawio`
+2. `draw.io.exe -x -f png -s 4 -o docs/guia-visual-azure-storage-A2.png <temp>/guia-visual-azure-storage.drawio` (único archivo).
 
 - Si se retoca a mano en draw.io, volver a correr el script lo sobrescribe: pasar los cambios al script.
 - Versión 1.0: 27 nov 2026. 28 nov 2026: línea punteada morada (doble punta) entre Azure Disk Storage (sección 1) y la sección 4, con "van juntos: Disk Storage ↕". 2 dic 2026: Premium "Más cara que Standard" y la regla "Limitaciones de Premium (elige 3)" en errores comunes (examen 5, pregunta 14). Además: etiquetas "✓ Premium" (LRS, ZRS) y "✕ Premium" (las 4 geo) bajo cada redundancia, y en la tarjeta Premium "No admite todas las redundancias: solo LRS o ZRS" (subtítulo "SSD · baja latencia").
@@ -65,8 +66,8 @@ Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con e
 
 1. `python tools/poster-pagina.py az900/cap07-arquitectura-storage.html tools/poster-storage.js,tools/drawio-svg.js az900/_poster.html 'ponerModo("estudiar");'`
 2. `chrome --headless --virtual-time-budget=8000 --window-size=1372,970 --dump-dom http://localhost:8000/az900/_poster.html > dom.html`
-3. `python tools/poster-svg.py dom.html docs/arquitectura-storage.drawio dioout`
-4. `draw.io.exe -x -f png -b 30 -s 5 -o docs/arquitectura-storage-A2.png docs/arquitectura-storage.drawio` y `-x -f pdf -b 30 -o docs/arquitectura-storage.pdf …` (`-b 30` = margen blanco; sin él, draw.io recorta al contenido).
+3. `python tools/poster-svg.py dom.html <temp>/arquitectura-storage.drawio dioout`
+4. `draw.io.exe -x -f png -b 30 -s 5 -o docs/arquitectura-storage-A2.png <temp>/arquitectura-storage.drawio` (único archivo; `-b 30` = margen blanco; sin él, draw.io recorta al contenido).
 5. Borrar `az900/_poster.html`.
 
 - Primera versión: 27 nov 2026.
@@ -77,8 +78,8 @@ Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con e
 
 1. `python tools/poster-pagina.py az900/cap06-lab-conectividad.html tools/poster-conectividad.js,tools/drawio-svg.js az900/_poster.html 'iniciarQuiz("peering");'`
 2. `chrome --headless --virtual-time-budget=8000 --window-size=1372,970 --dump-dom http://localhost:8000/az900/_poster.html > dom.html`
-3. `python tools/poster-svg.py dom.html docs/conectividad.drawio dioout`
-4. `draw.io.exe -x -f png -b 30 -s 5 -o docs/conectividad-A2.png docs/conectividad.drawio` y `-x -f pdf -b 30 -o docs/conectividad.pdf …`
+3. `python tools/poster-svg.py dom.html <temp>/conectividad.drawio dioout`
+4. `draw.io.exe -x -f png -b 30 -s 5 -o docs/conectividad-A2.png <temp>/conectividad.drawio` (único archivo).
 5. Borrar `az900/_poster.html`.
 
 - Primera versión: 27 nov 2026; el mismo día se rehízo con la red de `arquitectura.html` (Red 1 hub, Red 2 con subredes, SQL + Storage) y la leyenda sobre la Red DR.
