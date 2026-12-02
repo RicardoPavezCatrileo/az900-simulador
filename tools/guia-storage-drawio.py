@@ -161,15 +161,16 @@ caja(22, 642, 218, 150, li("Opción por defecto · HDD.", "Los 4 servicios en un
                            "Todas las redundancias (GRS, GZRS…).", "El menor costo.", "Files solo por SMB."), tam=12)
 caja(250, 596, 252, 198, "", fondo="#f3eefc", borde="#cbb8ef")
 icono(258, 602, "cuenta", 34)
-caja(296, 598, 204, 40, "<b>Premium</b><br>(SSD · alto rendimiento)", tam=13, color="#6a3fc0", valin="middle")
-caja(254, 642, 244, 66, li("1 cuenta = 1 servicio (lleva su nombre).", "Baja latencia · solo LRS o ZRS.",
-                           "Sin niveles · ✕ Queue ✕ Table.", "<b>Más cara</b> que Standard.", col="#6a3fc0"), tam=11.5)
+caja(296, 598, 204, 40, "<b>Premium</b><br>(SSD · baja latencia)", tam=13, color="#6a3fc0", valin="middle")
+caja(254, 640, 244, 80, li("1 cuenta = 1 servicio (lleva su nombre).",
+                           "<b>No admite todas las redundancias</b>:<br>&nbsp;&nbsp;solo LRS o ZRS.",
+                           "Sin niveles · ✕ Queue ✕ Table.", "<b>Más cara</b> que Standard.", col="#6a3fc0"), tam=11.2)
 PRE = [("block", "Premium<br>Block Blobs", "objetos, IoT"), ("files", "Premium<br>File Shares", "SMB y NFS"),
        ("page", "Premium<br>Page Blobs", "discos VHD")]
 for i, (ic, n, d) in enumerate(PRE):
     xx = 256 + i * 81
-    icono(xx + 28, 712, ic, 22)
-    caja(xx, 735, 78, 56, f"<b>{n}</b><br><span style='color:#5a6b7c'>{d}</span>", tam=10.5, color="#6a3fc0",
+    icono(xx + 28, 721, ic, 20)
+    caja(xx, 741, 78, 52, f"<b>{n}</b><br><span style='color:#5a6b7c'>{d}</span>", tam=10.5, color="#6a3fc0",
          alin="center", valin="top", pad=1)
 
 # ── 3 · Tipos de datos y acceso ──
@@ -241,6 +242,9 @@ for i, (n, sub, vin, ra) in enumerate(RED):
     caja(x, 946, 142, 16, "primaria → emparejada" if geo else ("3 zonas · 1 región" if zonas else "1 centro de datos"),
          tam=9.5, color="#5a6b7c", alin="center", valin="middle", pad=0)
     caja(x + 2, 966, 138, 166, li(*vin, col=PRI), tam=11.2, valin="top", pad=3)
+    # ¿La admite una cuenta Premium? (pregunta del examen: "no admite todos los tipos de redundancia")
+    caja(x + 21, 1104, 100, 22, "<b>✕ Premium</b>" if geo else "<b>✓ Premium</b>", tam=11.5, color="#ffffff",
+         fondo=ROJO if geo else "#2e8b57", alin="center", valin="middle", redondo=40, pad=0)
 caja(18, 1140, 874, 34, "<b style='color:#7e57c2'>ⓘ RA = Read Access:</b> RA-GRS y RA-GZRS permiten leer desde la región "
      "secundaria aunque la primaria esté disponible. La copia a la secundaria es <b>asíncrona</b> "
      "(Brazil South → South Central US). <b>Premium y discos:</b> solo LRS o ZRS.", tam=11, fondo="#f3eefc",
