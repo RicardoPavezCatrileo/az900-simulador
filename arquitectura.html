@@ -255,6 +255,9 @@ const EL=[
  {id:"peer",k:"pill",a:1,cap:6,x:308,y:437,w:100,h:16,t:"⇄ Peering (sin IP)",pg:"104",
   q:"VNet peering: une dos redes virtuales de Azure para que se vean con IP privadas, por la red de Microsoft (sin Internet y sin VPN). Puede ser en la misma región o entre regiones (peering global). No es transitivo, y las dos redes no pueden repetir direcciones IP.",
   p:"Une la Red 1 (con la puerta de la VPN) con la Red 2 (la app). Así la oficina llega a la app pasando por la Red 1, y la Red 2 no necesita una VPN propia."},
+ {id:"fw",k:"pill",a:4,cap:9,x:308,y:419,w:100,h:14,t:"Azure Firewall",pg:"— (no está en el PDF; sí en Microsoft Learn)",
+  q:"Firewall administrado (PaaS) y con estado para TODA la red: reglas por IP, puerto y protocolo, reglas por nombre de dominio (FQDN, p. ej. permitir solo *.microsoft.com) y bloqueo de IPs maliciosas conocidas (inteligencia de amenazas). Alta disponibilidad incluida; se paga por hora y por GB procesado. Vive en su propia subred (AzureFirewallSubnet). No está en el PDF del curso; sí en Microsoft Learn (AZ-900, protección de redes).",
+  p:"Va en el hub porque es compartido: un solo firewall revisa el tráfico de todas las redes unidas por peering (oficina ↔ Red 2 y la salida a Internet), en vez de uno por red. Para que el tráfico pase por él se usan rutas definidas por el usuario (UDR) que lo mandan al firewall. Regla del examen: \"firewall administrado, con estado, centralizado, para varias VNets o por FQDN\" → Azure Firewall; \"permitir/denegar puertos en una subred o NIC\" → NSG (gratis); \"proteger la app web de inyección SQL o XSS\" → WAF (en Application Gateway o Front Door). Defensa en profundidad: Firewall y DDoS Protection = capa Perímetro; NSG = capa Redes."},
  {id:"rutas",k:"tabla",cls:"nodo",a:1,cap:6,x:24,y:640,w:198,h:114,t:"Rutas de la Red 2",s:"rutas efectivas de sus VMs",pg:"— (no está en el PDF)",
   filas:[["10.1.0.0/16","Red virtual"],["10.0.0.0/16","Peering",1],["192.168.0.0/16","Gateway · Red 1"],["0.0.0.0/0","Internet"]],
   q:"Las rutas efectivas de una VM dicen, para cada destino (prefijo), por dónde sale el paquete: el siguiente salto. Azure las crea solo: la propia red, las redes con peering, los rangos que aprende el gateway y la ruta por defecto a Internet.",
@@ -510,11 +513,11 @@ const SOLO_FD=new Set(["edge","fd","e_inet_fd","e_fd_ag"]),SOLO_TM=new Set(["tm"
 const SOLO_IAC=new Set(["devops","repo","pipe","e_repo_pipe","e_pipe_arm"]);
 // Redes de Azure: una sola VNet, o dos unidas con peering (Red 1 = hub con la puerta de la VPN, Red 2 = la app)
 const TOPO={una:"Una red",hub:"Dos redes unidas (peering)"};
-const SOLO_HUB=new Set(["hub","peer","e_peer","rutas"]);
+const SOLO_HUB=new Set(["hub","peer","e_peer","rutas","fw"]);
 // Con "hub" la columna de la puerta se corre 10 px a la izquierda para dejar espacio entre las dos redes
 const HUB_GEO={
  vnet:{x:426,w:430,t:"Red 2 · la app · 10.1.0.0/16",p:"Aquí vive la app (web, aplicación y datos). No tiene VPN propia: llega a la oficina por el peering con la Red 1."},
- gwsub:{x:312,t:"GatewaySubnet|10.0.255.0/27"},vpngw:{x:320},ergw:{x:320},dcvm:{x:318,y:372},eds:{x:318,y:372}
+ gwsub:{x:312,t:"GatewaySubnet|10.0.255.0/27"},vpngw:{x:320},ergw:{x:320},dcvm:{x:318,y:372,h:46},eds:{x:318,y:372,h:46}
 };
 const HUB_AR={
  e_vpn:{d:[[222,523],[320,523]]},e_er:{d:[[222,603],[320,603]]},e_gw_lb:{d:[[402,523],[436,523]]},
