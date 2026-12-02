@@ -47,14 +47,15 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 - Si se retoca a mano en draw.io, volver a correr el script lo sobrescribe: pasar los cambios al script.
 - Versión 1.0: 27 nov 2026. 28 nov 2026: línea punteada morada (doble punta) entre Azure Disk Storage (sección 1) y la sección 4, con "van juntos: Disk Storage ↕". 2 dic 2026: Premium "Más cara que Standard" y la regla "Limitaciones de Premium (elige 3)" en errores comunes (examen 5, pregunta 14). Además: etiquetas "✓ Premium" (LRS, ZRS) y "✕ Premium" (las 4 geo) bajo cada redundancia, y en la tarjeta Premium "No admite todas las redundancias: solo LRS o ZRS" (subtítulo "SSD · baja latencia").
 
-# Póster del flujo de despliegue (`.drawio`)
+# Póster del despliegue con IaC (sobre la arquitectura)
 
-`tools/poster-despliegue-drawio.py` escribe el `.drawio` directo, como la guía de Storage (A2 horizontal 1684×1190, íconos `img/lib/azure2/…`): 6 etapas (código → git y repositorio → pipeline CI/CD → Bicep/ARM o Terraform → Azure Resource Manager con Entra ID → RBAC → Policy → bloqueo → recursos de rg-web), A comparación Bicep / plantilla ARM / Terraform, B el código de la app (CI/CD), C errores comunes y una píldora por examen (AZ-900, AZ-104, AZ-400, "No es de Microsoft"). Despliega los mismos recursos que la arquitectura (Contoso, Producción, rg-web).
+Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con el recorrido "Despliegue con IaC" encendido: `tools/poster-despliegue.js` se carga después de `poster-arquitectura.js` (y antes de `drawio-svg.js`), pone `flujo="iac"` (aparecen el repositorio y el pipeline, que en el póster normal no salen), cambia el título, numera en rojo las 8 piezas del recorrido (repositorio → pipeline → Entra ID → ARM/Bicep → RBAC → Policy → bloqueo → rg-web) y escribe la lista de pasos abajo. Para que quepa la lista, la hoja crece en proporción A2 a 1550×1096 y el mapa queda de su tamaño (sin `scale()`, que `drawio-svg.js` no entiende).
 
-1. `python tools/poster-despliegue-drawio.py docs/flujo-despliegue.drawio`
-2. `draw.io.exe -x -f png -s 4 -o docs/flujo-despliegue-A2.png docs/flujo-despliegue.drawio` y `-x -f pdf -o docs/flujo-despliegue.pdf …`
+1. `python tools/poster-pagina.py arquitectura.html tools/poster-arquitectura.js,tools/poster-despliegue.js _poster.html`
+2. PNG: `chrome --headless --hide-scrollbars --window-size=1550,1096 --force-device-scale-factor=4.532 --virtual-time-budget=8000 --screenshot=…` (7025×4967) → `docs/poster-despliegue-iac-A2.png`; SVG con `--dump-dom` y `poster-svg.py` como el de la arquitectura → `docs/poster-despliegue-iac-A2.svg`.
+3. `.drawio`: lo mismo con `tools/poster-arquitectura.js,tools/poster-despliegue.js,tools/drawio-svg.js`, `--window-size=1550,1096`, `poster-svg.py dom.html docs/despliegue-iac.drawio dioout`, y exportar con `-s 4.4` (con más pasa el límite de ~33,5 Mpx) a `docs/despliegue-iac-drawio-A2.png` y `docs/despliegue-iac-drawio.pdf`.
 
-- Versión 1.0: 2 dic 2026.
+- Si cambia la arquitectura, regenerar también este póster. Primera versión: 2 dic 2026 (el usuario descartó un póster de despliegue con diseño propio: el flujo tiene que ir sobre el esqueleto de la arquitectura).
 
 # Póster de la arquitectura de almacenamiento (`.drawio`)
 
