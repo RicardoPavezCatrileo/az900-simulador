@@ -47,6 +47,15 @@ PNG de 7025×4966 (≈ 300 dpi) y SVG autónomo de `arquitectura.html`, guardado
 - Si se retoca a mano en draw.io, volver a correr el script lo sobrescribe: pasar los cambios al script.
 - Versión 1.0: 27 nov 2026. 28 nov 2026: línea punteada morada (doble punta) entre Azure Disk Storage (sección 1) y la sección 4, con "van juntos: Disk Storage ↕". 2 dic 2026: Premium "Más cara que Standard" y la regla "Limitaciones de Premium (elige 3)" en errores comunes (examen 5, pregunta 14). Además: etiquetas "✓ Premium" (LRS, ZRS) y "✕ Premium" (las 4 geo) bajo cada redundancia, y en la tarjeta Premium "No admite todas las redundancias: solo LRS o ZRS" (subtítulo "SSD · baja latencia").
 
+# Póster del flujo de despliegue (`.drawio`)
+
+`tools/poster-despliegue-drawio.py` escribe el `.drawio` directo, como la guía de Storage (A2 horizontal 1684×1190, íconos `img/lib/azure2/…`): 6 etapas (código → git y repositorio → pipeline CI/CD → Bicep/ARM o Terraform → Azure Resource Manager con Entra ID → RBAC → Policy → bloqueo → recursos de rg-web), A comparación Bicep / plantilla ARM / Terraform, B el código de la app (CI/CD), C errores comunes y una píldora por examen (AZ-900, AZ-104, AZ-400, "No es de Microsoft"). Despliega los mismos recursos que la arquitectura (Contoso, Producción, rg-web).
+
+1. `python tools/poster-despliegue-drawio.py docs/flujo-despliegue.drawio`
+2. `draw.io.exe -x -f png -s 4 -o docs/flujo-despliegue-A2.png docs/flujo-despliegue.drawio` y `-x -f pdf -o docs/flujo-despliegue.pdf …`
+
+- Versión 1.0: 2 dic 2026.
+
 # Póster de la arquitectura de almacenamiento (`.drawio`)
 
 `az900/cap07-arquitectura-storage.html` usa el mismo proceso que la administración, con `tools/poster-storage.js` (modo claro, redundancia RA-GZRS con todas las copias, y la "Regla del examen" en lugar de la instrucción "toca LRS…"). Sus íconos van en `window.ICONOS_PAGINA` del script del póster (solo cajas, no marcos); `drawio-svg.js` los usa en vez de `ICONOS` cuando existen, y convierte también los `<circle>` (los números de las secciones).
