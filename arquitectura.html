@@ -288,9 +288,9 @@ const EL=[
  {id:"mfa",k:"nodo",a:0,cap:8,x:104,y:38,w:60,h:44,t:"MFA",s:"2 factores",
   q:"Autenticación multifactor: dos factores de categorías distintas (algo que sabes, que tienes o que eres).",
   p:"Una contraseña robada no alcanza para entrar."},
- {id:"ca",k:"nodo",a:0,cap:8,x:352,y:38,w:120,h:44,t:"Acceso condicional",s:"señales → decisión",
+ {id:"ca",k:"nodo",a:0,cap:8,x:352,y:38,w:120,h:44,t:"Acceso condicional",s:"señales → decisión|1.º autenticación",
   q:"Directivas si-entonces: según usuario, ubicación, dispositivo y riesgo, permite, bloquea o exige MFA.",
-  p:"Exige MFA fuera de la oficina y bloquea inicios de sesión de alto riesgo. Es una función de Microsoft Entra ID (requiere licencia P1). No confundir con Azure Policy: el acceso condicional decide si PUEDES ENTRAR (inicio de sesión); Azure Policy decide CÓMO deben ser los RECURSOS."},
+  p:"Exige MFA fuera de la oficina y bloquea inicios de sesión de alto riesgo. Es una función de Microsoft Entra ID (requiere licencia P1). No confundir con Azure Policy: el acceso condicional decide si PUEDES ENTRAR (inicio de sesión); Azure Policy decide CÓMO deben ser los RECURSOS. Tampoco con RBAC: esto es el 1.º paso, AUTENTICACIÓN (¿quién eres?, ¿puedes entrar?); el 2.º paso es RBAC, AUTORIZACIÓN (¿qué puedes hacer en cada recurso?). Regla del examen: \"reglas si-entonces al iniciar sesión, exigir MFA\" → acceso condicional."},
  {id:"pim",k:"nodo",a:0,cap:8,x:170,y:38,w:74,h:44,t:"PIM",s:"rol JIT · P2",
   q:"Privileged Identity Management: gestiona, controla y monitoriza el acceso PRIVILEGIADO. Los roles de administrador no quedan activos para siempre: se activan just-in-time, por un tiempo limitado, con aprobación, MFA y justificación, y todo queda auditado. Función de Microsoft Entra ID P2.",
   p:"El administrador de Contoso es \"elegible\" para Propietario de la suscripción Producción, pero lo activa solo cuando lo necesita (p. ej. 2 horas) y otro lo aprueba. Regla del examen: \"acceso privilegiado\", \"roles temporales\", \"just-in-time de roles\" → PIM. Trampas: credenciales comprometidas → ID Protection; el JIT de puertos RDP/SSH de las VMs es de Defender for Cloud. AZ-104: licencias (P2) y asignaciones elegibles vs activas."},
@@ -333,9 +333,9 @@ const EL=[
  {id:"policy",k:"pill",a:5,cap:10,x:1006,y:211,w:200,h:16,t:"Azure Policy · ubicaciones permitidas",
   q:"Reglas sobre CÓMO deben ser los recursos (región, SKU, etiquetas). Con efecto Deny bloquea; con Audit solo marca no conformidad.",
   p:"Asignada en el grupo de administración, se hereda: nadie puede crear recursos fuera de las regiones permitidas. No confundir con el acceso condicional (Entra ID): Policy no mira quién inicia sesión, sino qué se crea; quién puede hacerlo es RBAC.",pg:"232–236"},
- {id:"rbac",k:"pill",a:5,cap:10,x:634,y:263,w:118,h:16,t:"RBAC · Colaborador",
-  q:"Control de acceso basado en roles: QUIÉN puede hacer QUÉ y en qué ámbito. Se hereda hacia abajo.",
-  p:"El equipo de la app es Colaborador solo en este grupo de recursos: puede gestionar, pero no dar permisos.",pg:"222–226"},
+ {id:"rbac",k:"pill",a:5,cap:10,x:634,y:263,w:118,h:16,t:"RBAC · Colaborador · 2.º autorización",chica:true,
+  q:"Control de acceso basado en roles: QUIÉN puede hacer QUÉ y en qué ámbito. Se hereda hacia abajo. Es AUTORIZACIÓN, integrada en Azure Resource Manager: el 2.º paso, una vez que ya entraste.",
+  p:"El equipo de la app tiene el rol Colaborador solo en este grupo de recursos: puede gestionar, pero no dar permisos. No confundir con el acceso condicional (1.º paso, AUTENTICACIÓN: si puedes entrar, con MFA). Los dos usan la misma identidad de Entra ID: primero el acceso condicional te deja entrar, después RBAC decide qué puedes tocar. Regla del examen: \"sistema de autorización en ARM, acceso detallado a los recursos\" → RBAC.",pg:"222–226"},
  {id:"lock",k:"pill",a:5,cap:10,x:758,y:263,w:118,h:16,t:"Bloqueo · CanNotDelete",
   q:"Bloqueo de recurso: CanNotDelete impide borrar; ReadOnly impide modificar. Le gana incluso al Propietario.",
   p:"Evita que alguien borre por error el grupo de recursos de producción.",pg:"227–229"},
@@ -563,9 +563,12 @@ function texto(padre,cls,x,y,t,anchor){
   return el;
 }
 // Achica el texto si no cabe en el ancho disponible
-function ajustar(el,ancho){
+// Si el texto no cabe, lo comprime; con chica=true, en cambio, achica la letra (para textos largos que deben leerse completos)
+function ajustar(el,ancho,chica){
   const l=el.getComputedTextLength();
-  if(l>ancho){el.setAttribute("textLength",ancho);el.setAttribute("lengthAdjust","spacingAndGlyphs")}
+  if(l<=ancho)return;
+  if(chica){el.style.fontSize=(parseFloat(getComputedStyle(el).fontSize)*ancho/l).toFixed(2)+"px";return}
+  el.setAttribute("textLength",ancho);el.setAttribute("lengthAdjust","spacingAndGlyphs");
 }
 
 function dibujar(){
@@ -594,8 +597,11 @@ function dibujar(){
       mk("rect",{class:"caja",x:e.x,y:e.y,width:e.w,height:e.h,rx:6},g);
       mk("rect",{x:e.x,y:e.y,width:5,height:e.h,rx:2,fill:AREAS[e.a].c},g);
       const corto=e.h<50;
-      ajustar(texto(g,"t",e.x+13,e.y+(corto?19:23),e.t),e.w-20);
-      if(e.s)ajustar(texto(g,"s",e.x+13,e.y+(corto?34:40),e.s),e.w-20);
+      // Subtítulo con "|": dos líneas en letra más chica (el título sube un poco para que quepan)
+      const dos=e.s&&e.s.includes("|");
+      ajustar(texto(g,"t",e.x+13,e.y+(dos?(corto?16:19):(corto?19:23)),e.t),e.w-20);
+      if(dos)e.s.split("|").forEach((l,i)=>{const t=texto(g,"s",e.x+13,e.y+(corto?28:32)+i*10,l);t.style.fontSize="8.5px";ajustar(t,e.w-20,true)});
+      else if(e.s)ajustar(texto(g,"s",e.x+13,e.y+(corto?34:40),e.s),e.w-20,e.chica);
       if(e.m){
         const p=mk("g",{class:"modelo"},g);
         mk("rect",{x:e.x+e.w-36,y:e.y-7,width:32,height:14,rx:7},p);
@@ -610,7 +616,8 @@ function dibujar(){
       e.filas.forEach(([a,b,n],i)=>{const c=n?"f n":"f";texto(g,c,e.x+13,e.y+67+i*14,a);ajustar(texto(g,c,e.x+111,e.y+67+i*14,b),e.w-118)});
     }else if(e.k==="pill"){
       mk("rect",{x:e.x,y:e.y,width:e.w,height:e.h,rx:e.h/2,fill:AREAS[e.a].c},g);
-      ajustar(texto(g,"",e.x+e.w/2,e.y+e.h/2+3.5,e.t,"middle"),e.w-10);
+      const tp=texto(g,"",e.x+e.w/2,e.y+e.h/2+3.5,e.t,"middle");ajustar(tp,e.w-10,e.chica);
+      if(tp.style.fontSize)tp.setAttribute("y",e.y+e.h/2+parseFloat(tp.style.fontSize)*.35);   // letra achicada: recentrar
     }else if(e.k==="nota"){
       e.t.split("|").forEach((l,i)=>texto(g,"",e.x,e.y+i*13,l));
     }
