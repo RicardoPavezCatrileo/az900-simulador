@@ -163,7 +163,7 @@ caja(250, 596, 252, 198, "", fondo="#f3eefc", borde="#cbb8ef")
 icono(258, 602, "cuenta", 34)
 caja(296, 598, 204, 40, "<b>Premium</b><br>(SSD · alto rendimiento)", tam=13, color="#6a3fc0", valin="middle")
 caja(254, 642, 244, 66, li("1 cuenta = 1 servicio (lleva su nombre).", "Baja latencia · solo LRS o ZRS.",
-                           "Sin niveles · ✕ Queue ✕ Table.", col="#6a3fc0"), tam=11.5)
+                           "Sin niveles · ✕ Queue ✕ Table.", "<b>Más cara</b> que Standard.", col="#6a3fc0"), tam=11.5)
 PRE = [("block", "Premium<br>Block Blobs", "objetos, IoT"), ("files", "Premium<br>File Shares", "SMB y NFS"),
        ("page", "Premium<br>Page Blobs", "discos VHD")]
 for i, (ic, n, d) in enumerate(PRE):
@@ -274,7 +274,9 @@ ERR = ["No confundas Standard/Premium de la <b>cuenta</b> con Estándar/Premium 
        "<b>GZRS</b>: la secundaria es LRS, no ZRS.",
        "<b>Queue</b> y <b>Table</b> no tienen Premium.",
        "<b>Ultra Disk</b> = lo más rápido (&lt; 1 ms), solo disco de datos.",
-       "La redundancia define la <b>durabilidad</b>, no el rendimiento."]
+       "La redundancia define la <b>durabilidad</b>, no el rendimiento.",
+       "Limitaciones de <b>Premium</b> (elige 3): más cara, solo LRS/ZRS y un solo tipo por cuenta. "
+       "Trampa: «pocas regiones»."]
 caja(1294, 852, 374, 322, "<br>".join(f"<span style='color:{ROJO}'><b>✖</b></span> {t}" for t in ERR), tam=11.6,
      valin="top", pad=4)
 
