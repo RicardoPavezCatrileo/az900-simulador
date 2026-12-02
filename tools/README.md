@@ -64,13 +64,14 @@ Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con e
 
 `az900/cap07-arquitectura-storage.html` usa el mismo proceso que la administración, con `tools/poster-storage.js` (modo claro, redundancia RA-GZRS con todas las copias, y la "Regla del examen" en lugar de la instrucción "toca LRS…"). Sus íconos van en `window.ICONOS_PAGINA` del script del póster (solo cajas, no marcos); `drawio-svg.js` los usa en vez de `ICONOS` cuando existen, y convierte también los `<circle>` (los números de las secciones).
 
-1. `python tools/poster-pagina.py az900/cap07-arquitectura-storage.html tools/poster-storage.js,tools/drawio-svg.js az900/_poster.html 'ponerModo("estudiar");'`
+1. `python tools/poster-pagina.py az900/cap07-arquitectura-storage.html tools/poster-storage.js,tools/poster-storage-estilo.js,tools/drawio-svg.js az900/_poster.html 'ponerModo("estudiar");'`
 2. `chrome --headless --virtual-time-budget=8000 --window-size=1372,970 --dump-dom http://localhost:8000/az900/_poster.html > dom.html`
 3. `python tools/poster-svg.py dom.html <temp>/arquitectura-storage.drawio dioout`
-4. `draw.io.exe -x -f png -b 30 -s 5 -o docs/arquitectura-storage-A2.png <temp>/arquitectura-storage.drawio` (único archivo; `-b 30` = margen blanco; sin él, draw.io recorta al contenido).
+4. `draw.io.exe -x -f png -s 5 -o docs/arquitectura-storage-A2.png <temp>/arquitectura-storage.drawio` (único archivo; hoja A2 completa por el fondo bloqueado, sin `-b`).
 5. Borrar `az900/_poster.html`.
 
 - Primera versión: 27 nov 2026.
+- 2 dic 2026: `tools/poster-storage-estilo.js` le da el estilo del póster de la arquitectura (cajas blancas con franja de color a la izquierda, título oscuro, subtítulo mono gris, marcos grises punteados, sin "?"; regiones y zonas con su color) sin mover piezas, y pasa la etiqueta AZ-104 del scale set arriba a la derecha. Ese día las flechas REST (x 350) y SMB (x 512) se separaron de URL · REST en la página.
 
 # Póster del laboratorio de conectividad (`.drawio`)
 
