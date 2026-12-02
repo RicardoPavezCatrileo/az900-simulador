@@ -333,7 +333,7 @@ const EL=[
  {id:"policy",k:"pill",a:5,cap:10,x:1006,y:211,w:200,h:16,t:"Azure Policy · ubicaciones permitidas",
   q:"Reglas sobre CÓMO deben ser los recursos (región, SKU, etiquetas). Con efecto Deny bloquea; con Audit solo marca no conformidad.",
   p:"Asignada en el grupo de administración, se hereda: nadie puede crear recursos fuera de las regiones permitidas. No confundir con el acceso condicional (Entra ID): Policy no mira quién inicia sesión, sino qué se crea; quién puede hacerlo es RBAC.",pg:"232–236"},
- {id:"rbac",k:"pill",a:5,cap:10,x:634,y:263,w:118,h:16,t:"RBAC · Colaborador · 2.º autorización",chica:true,
+ {id:"rbac",k:"pill",a:5,cap:10,x:634,y:259,w:118,h:23,t:"RBAC · Colaborador|2.º autorización",
   q:"Control de acceso basado en roles: QUIÉN puede hacer QUÉ y en qué ámbito. Se hereda hacia abajo. Es AUTORIZACIÓN, integrada en Azure Resource Manager: el 2.º paso, una vez que ya entraste.",
   p:"El equipo de la app tiene el rol Colaborador solo en este grupo de recursos: puede gestionar, pero no dar permisos. No confundir con el acceso condicional (1.º paso, AUTENTICACIÓN: si puedes entrar, con MFA). Los dos usan la misma identidad de Entra ID: primero el acceso condicional te deja entrar, después RBAC decide qué puedes tocar. Regla del examen: \"sistema de autorización en ARM, acceso detallado a los recursos\" → RBAC.",pg:"222–226"},
  {id:"lock",k:"pill",a:5,cap:10,x:758,y:263,w:118,h:16,t:"Bloqueo · CanNotDelete",
@@ -616,8 +616,13 @@ function dibujar(){
       e.filas.forEach(([a,b,n],i)=>{const c=n?"f n":"f";texto(g,c,e.x+13,e.y+67+i*14,a);ajustar(texto(g,c,e.x+111,e.y+67+i*14,b),e.w-118)});
     }else if(e.k==="pill"){
       mk("rect",{x:e.x,y:e.y,width:e.w,height:e.h,rx:e.h/2,fill:AREAS[e.a].c},g);
-      const tp=texto(g,"",e.x+e.w/2,e.y+e.h/2+3.5,e.t,"middle");ajustar(tp,e.w-10,e.chica);
-      if(tp.style.fontSize)tp.setAttribute("y",e.y+e.h/2+parseFloat(tp.style.fontSize)*.35);   // letra achicada: recentrar
+      if(e.t.includes("|")){   // píldora de dos líneas (más alta), letra 9 px
+        const L=e.t.split("|"),f=9,lh=f*1.15,cy=e.y+e.h/2;
+        L.forEach((l,i)=>{const t=texto(g,"",e.x+e.w/2,cy+(i-(L.length-1)/2)*lh+f*.35,l,"middle");t.style.fontSize=f+"px";ajustar(t,e.w-10,true)});
+      }else{
+        const tp=texto(g,"",e.x+e.w/2,e.y+e.h/2+3.5,e.t,"middle");ajustar(tp,e.w-10,e.chica);
+        if(tp.style.fontSize)tp.setAttribute("y",e.y+e.h/2+parseFloat(tp.style.fontSize)*.35);   // letra achicada: recentrar
+      }
     }else if(e.k==="nota"){
       e.t.split("|").forEach((l,i)=>texto(g,"",e.x,e.y+i*13,l));
     }
