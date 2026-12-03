@@ -148,5 +148,11 @@
     "opciones": ["Todos los costos de red, tanto de entrada como de salida, son gratuitos en Azure", "La transferencia de datos entre servicios Azure que se encuentran dentro de la misma región siempre genera un costo", "Se cobra por la transferencia de datos entrantes entre servicios Azure localizados en diferentes regiones", "Se incurre en costos por la transferencia de datos salientes entre servicios Azure localizados en regiones distintas"],
     "correcta": 3,
     "explicacion": "Regla del ancho de banda: la ENTRADA a Azure es gratis y se cobra la SALIDA (a Internet o a otra región). Entre regiones distintas se paga lo que sale de la región de origen. Trampas: \"todo gratis\" (falso: la salida se cobra); \"misma región SIEMPRE cobra\" (no: casi todo lo interno es gratis, salvo peering o endpoints privados; \"siempre\" suele ser falso); \"se cobran los datos ENTRANTES\" (al revés: se cobra la salida). Imagínalo: la réplica GRS de Brazil South a South Central US paga por los datos que SALEN de Brazil South."
+  },
+  {
+    "pregunta": "¿Cuál de las siguientes herramientas ofrece análisis de costes de Azure y propone recomendaciones para optimizar los gastos?",
+    "opciones": ["Análisis de registros", "Herramienta de Gestión de Costes (Cost Management)", "Calculadora de TCO", "Calculadora de precios"],
+    "correcta": 1,
+    "explicacion": "Cost Management analiza el gasto REAL de lo que ya está desplegado (análisis de costos por servicio, grupo de recursos o etiqueta) y muestra recomendaciones de Advisor para ahorrar, además de presupuestos y alertas. Trampas: la calculadora de TCO compara lo LOCAL vs. Azure antes de migrar (no analiza tu gasto en Azure ni recomienda); la calculadora de precios estima recursos nuevos; el análisis de registros es Log Analytics (logs, no costos). Regla: antes de desplegar → calculadoras; después → Cost Management."
   }
 ]
