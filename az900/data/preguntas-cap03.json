@@ -27,7 +27,7 @@
     "pregunta": "Azure Government (EE. UU.) y Azure China 21Vianet son ejemplos de…",
     "opciones": ["Regiones emparejadas", "Zonas de disponibilidad", "Regiones soberanas", "Puntos de presencia"],
     "correcta": 2,
-    "explicacion": "Las regiones soberanas cumplen requisitos regulatorios de una nación; no siempre las administra Microsoft y pueden estar restringidas a ciertos clientes."
+    "explicacion": "Las regiones soberanas cumplen requisitos regulatorios de una nación y pueden estar restringidas a ciertos clientes. No todas las opera Microsoft: Azure Government SÍ (con personal verificado de EE. UU.); Azure China la opera 21Vianet."
   },
   {
     "pregunta": "¿Qué es una zona de disponibilidad?",
@@ -172,5 +172,11 @@
     "opciones": ["Regiones dedicadas para el aislamiento de datos gubernamentales", "Personal con autorización especial", "Acceso a Compliance Manager para cumplimiento normativo", "Hosts dedicados"],
     "correcta": [0, 1],
     "explicacion": "Azure Government es una nube soberana de EE. UU. solo para agencias de gobierno y sus socios: centros de datos y regiones físicamente aisladas de la nube pública, operadas por personal estadounidense con verificación de antecedentes (autorización especial). Trampa: lo EXCLUSIVO es lo que no existe en la nube pública; los hosts dedicados (Azure Dedicated Host) y Compliance Manager (Microsoft Purview) también están en Azure normal, así que no son ventajas exclusivas. No está en el PDF el detalle del personal; sí en Microsoft Learn."
+  },
+  {
+    "pregunta": "¿Azure Government es operado por Microsoft?",
+    "opciones": ["Sí", "No"],
+    "correcta": 0,
+    "explicacion": "Sí: Azure Government lo opera Microsoft, en centros de datos aislados de EE. UU. y con personal estadounidense verificado. Trampa: Azure China (la otra región soberana) NO la opera Microsoft sino 21Vianet; por eso \"las regiones soberanas no siempre las opera Microsoft\" es cierto en general, pero no para Azure Government."
   }
 ]
