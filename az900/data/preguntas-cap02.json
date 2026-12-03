@@ -190,5 +190,11 @@
     "opciones": ["Realizar un gasto inmediato en productos o servicios y recibir la facturación al instante, permitiendo deducir dicho gasto en la factura fiscal del mismo año", "Facilitar los precios de recursos y servicios de manera detallada, permitiendo al usuario prever el gasto a incurrir en un periodo de facturación específico, basado en el uso proyectado", "La habilidad de realizar operaciones de manera más eficiente o a un menor coste por unidad, a medida que la escala de operación aumenta", "Invertir anticipadamente en infraestructura física, para posteriormente deducir dicho gasto de las facturas fiscales en un periodo de tiempo extendido"],
     "correcta": 2,
     "explicacion": "Economía de escala: a mayor tamaño, menor costo por unidad; Microsoft compra a escala gigante y traslada parte del ahorro al cliente. Trampas (todas son conceptos reales con otro nombre): gasto inmediato deducible el mismo año = OpEx; prever el gasto con precios detallados = previsibilidad; invertir antes en hardware y deducir en años = CapEx. Regla: 'escala' → tamaño → más barato por unidad."
+  },
+  {
+    "pregunta": "¿Qué concepto de la computación en la nube se define por el uso de clusters de máquinas virtuales para garantizar la disponibilidad de recursos, mediante tecnologías que minimizan las interrupciones en TI y proporcionan continuidad empresarial a través de componentes redundantes o tolerantes a fallos dentro de una región de Azure?",
+    "opciones": ["Confiabilidad", "Alta disponibilidad", "Agilidad", "Escalabilidad"],
+    "correcta": 1,
+    "explicacion": "Alta disponibilidad = que el servicio siga funcionando y con las mínimas interrupciones, gracias a componentes redundantes (varias VMs en clúster, zonas) DENTRO de una región; se mide con el SLA. Trampas: escalabilidad es agregar o quitar recursos según la CARGA (varias VMs para crecer, no para no caerse); confiabilidad es recuperarse de fallos y suele mencionar OTRA región o desastre; agilidad es desplegar rápido. Palabras clave: \"minimizar interrupciones\", \"redundante\", \"tolerante a fallos\", \"dentro de una región\" → alta disponibilidad."
   }
 ]
