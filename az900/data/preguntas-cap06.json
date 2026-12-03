@@ -154,5 +154,16 @@
     "opciones": ["Sí", "No"],
     "correcta": 1,
     "explicacion": "No. Para que una VM sea accesible por HTTPS desde Internet hace falta un camino (IP pública o un balanceador delante) y que el NSG permita el puerto 443 de entrada: esa es la solución de esta serie de preguntas. Traffic Manager solo responde consultas DNS para elegir entre varios endpoints; no abre puertos ni deja pasar tráfico, así que si el NSG bloquea el 443 la VM sigue inaccesible. Trampa: Front Door tampoco es la respuesta esperada (es un balanceador global para varias regiones y igual necesita que el backend acepte el tráfico). Regla: 'que sea accesible por HTTPS / RDP / SSH' → regla de entrada en el NSG para ese puerto (443 / 3389 / 22)."
+  },
+  {
+    "pregunta": "¿Puedes asociar un grupo de seguridad de red (NSG) directamente a una red virtual (VNet)?",
+    "opciones": [
+      "No: un NSG se asocia a una subred o a una interfaz de red (NIC)",
+      "Sí: se asocia a la VNet y protege todas sus subredes",
+      "Sí, pero solo si la VNet tiene una sola subred",
+      "Solo con Azure Firewall delante"
+    ],
+    "correcta": 0,
+    "explicacion": "Un NSG se asocia a una SUBRED o a una NIC, nunca a la VNet entera (y tampoco a la GatewaySubnet). Para cubrir toda la VNet, asocias el NSG a cada subred. Trampa: \"proteger la red\" hace pensar en la VNet, pero el filtro vive en la subred o en la tarjeta de red. Fallada en el examen de prueba 6."
   }
 ]

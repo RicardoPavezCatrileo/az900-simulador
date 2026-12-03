@@ -130,6 +130,7 @@ const D=[
  ["Componentes clave de VPN Gateway (3) — fallada 3 veces","VPN Gateway asociado a la VNet + red local con gateway que acepta datos cifrados + túnel cifrado","\"Grupo estático de VMs en el backend\" (eso es Load Balancer), Storage para solicitudes (Queue), Load Balancer"],
  ["Ventajas de las subredes","Usar IPs mejor, asegurarlas por separado, agrupar servicios","\"Ahorran costos\", \"VMs más rápidas\""],
  ["Que la VM sea accesible por HTTPS (o RDP / SSH) desde Internet","Regla de entrada en el NSG: 443 (o 3389 / 22)","Traffic Manager, Front Door (balancean, no abren puertos)"],
+ ["¿Se asocia un NSG a una red virtual (VNet)?","No: a una SUBRED o a una NIC","\"Sí, protege toda la VNet\" (se asocia a cada subred; nunca a la GatewaySubnet)"],
  ["Filtrar por puerto o IP","NSG (en la subred o la NIC)","Azure Policy, Firewall"]]],
 ["4 · Endpoints (tramo 3)","cap09",[
  ["Storage o SQL sin Internet, deshabilitar el acceso público","Endpoint privado","Azure Arc, VPN S2S"],
