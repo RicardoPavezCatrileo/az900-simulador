@@ -255,5 +255,16 @@
       ],
       "correcta": 0,
       "explicacion": "Línea de comandos + scripts + copiar blobs/archivos = AzCopy (azcopy copy / azcopy sync). Trampa: Azure File Sync SINCRONIZA un servidor de archivos Windows local con Azure Files (no copia blobs ni es para scripts); Storage Explorer es la GUI; Data Box es el disco físico para TERABYTES sin red. Fallada en el examen de prueba 6."
+  },
+  {
+    "pregunta": "Creas una cuenta de almacenamiento para datos empresariales críticos (para entrenar un modelo de Machine Learning) y requieres alta disponibilidad ante fallos tanto de una REGIÓN como de una ZONA de tu región primaria. ¿Qué redundancia eliges?",
+    "opciones": [
+      "LRS",
+      "ZRS",
+      "GRS",
+      "GZRS"
+    ],
+    "correcta": 3,
+    "explicacion": "Zona Y región = GZRS: ZRS en la primaria (3 zonas: si cae una, sigue respondiendo sin failover) + LRS en la región secundaria (si cae la región). Trampa: GRS protege de la región, pero su primaria es LRS (un solo centro de datos): si cae la zona, te quedas sin servicio hasta el failover. ZRS solo cubre zonas; LRS, nada. Regla: ¿qué debe sobrevivir? nada → LRS · zona → ZRS · región → GRS · zona Y región → GZRS. Fallada en el examen de prueba 6."
   }
 ]
