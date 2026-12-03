@@ -178,5 +178,16 @@
     "opciones": ["Almacenamiento con redundancia de zona (ZRS)", "Conjunto de disponibilidad (Availability Set)", "Almacenamiento con redundancia local (LRS)", "Zonas de Disponibilidad (Availability Zones)"],
     "correcta": 3,
     "explicacion": "Si se cae el centro de datos completo, las VMs tienen que estar repartidas en otros centros de datos de la región: eso son las zonas de disponibilidad (centros de datos separados, con energía, red y refrigeración propias). Trampa: ZRS también usa zonas, pero es redundancia de Storage (copias de datos), no hace que tus VMs sigan atendiendo. El conjunto de disponibilidad reparte las VMs entre racks del MISMO centro de datos (fallos de hardware y actualizaciones), así que no sobrevive a la caída del centro de datos. LRS = 3 copias en un solo centro de datos. Regla: 'falla un rack o actualizaciones' → conjunto de disponibilidad; 'falla un centro de datos' → zonas; 'falla la región' → región emparejada. Pareja de la 26."
+  },
+  {
+    "pregunta": "¿Qué servicio de Azure puedes utilizar para añadir o eliminar automáticamente máquinas virtuales en tu entorno, según las demandas de tus aplicaciones?",
+    "opciones": [
+      "Conjuntos de escalado de máquinas virtuales (VM Scale Sets)",
+      "Dominios de error",
+      "Azure Traffic Manager",
+      "Azure Virtual Network"
+    ],
+    "correcta": 0,
+    "explicacion": "Añadir o quitar VMs solas según la demanda (autoescalado horizontal) = VM Scale Sets. Trampa: Traffic Manager reparte tráfico por DNS entre regiones pero no crea VMs; los dominios de error son racks dentro de un conjunto de disponibilidad (alta disponibilidad, no escala); la VNet es la red. Fallada en el examen de prueba 6."
   }
 ]
