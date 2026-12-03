@@ -146,12 +146,12 @@ const EL=[
   q:"El disco de la VM de pruebas: HDD estándar, magnético, el más barato y el más lento.",
   cu:"Desarrollo, pruebas, backups o cargas que casi no usan el disco.",
   tr:"No para producción: con una sola VM su SLA es el más bajo (95 %).",cl:"\"lo más barato\", \"pruebas\", \"poco uso\" → HDD estándar"},
- {id:"rsv",k:"caja",c:"--c-cmp",g:[],az:true,x:775,y:200,w:140,h:100,t:"Azure Backup",s:"almacén de Recovery|Services: no es tu|cuenta de Storage",
-  q:"Azure Backup guarda las copias de seguridad de las VMs (sus discos) en un almacén de Recovery Services, un recurso propio.",
+ {id:"rsv",k:"caja",c:"--c-cmp",g:[],az:true,x:775,y:200,w:140,h:128,t:"Azure Backup",s:"almacén de Recovery|Services: no es tu|cuenta de Storage|almacén: LRS/ZRS/GRS|GRS → otra región",
+  q:"Azure Backup guarda las copias de seguridad de las VMs (sus discos) en un almacén de Recovery Services, un recurso propio. El almacén tiene su propia redundancia (LRS, ZRS o GRS): con GRS, las copias de seguridad quedan también en la región emparejada. Es la forma de llevar el disco de una VM a otra región, porque los discos administrados no admiten GRS (AZ-104).",
   cu:"Respaldar VMs, discos y bases de datos con retención y restauración a un punto en el tiempo.",
   tr:"El backup de una VM no va a tu Storage Account ni es la redundancia (LRS/GRS): la redundancia copia el error al instante; el backup te deja volver atrás.",cl:"\"restaurar la VM de ayer\" → Azure Backup (almacén de Recovery Services)"},
- {id:"mdisk",k:"caja",c:"--c-disk",g:[1,4],n:4,rayas:true,x:950,y:345,w:270,h:110,t:"Discos administrados",s:"morado = recurso aparte|fuera de tu cuenta de almacenamiento|por dentro: page blob que maneja Azure|tipo de disco ≠ tipo de cuenta",
-  q:"Todos los discos morados son discos administrados: un recurso propio de Azure, fuera de tu cuenta de almacenamiento. Tú eliges el tipo (HDD, SSD estándar, SSD Premium, Ultra) y el tamaño. Por dentro son page blobs, pero en cuentas que maneja Azure y que no ves.",
+ {id:"mdisk",k:"caja",c:"--c-disk",g:[1,4],n:4,rayas:true,x:950,y:345,w:270,h:124,t:"Discos administrados",s:"morado = recurso aparte|fuera de tu cuenta de almacenamiento|por dentro: page blob que maneja Azure|tipo de disco ≠ tipo de cuenta|solo LRS o ZRS, sin GRS (AZ-104)",
+  q:"Todos los discos morados son discos administrados: un recurso propio de Azure, fuera de tu cuenta de almacenamiento. Su redundancia es solo LRS o ZRS (no hay GRS): para otra región se usa Azure Backup con un almacén GRS o Azure Site Recovery (AZ-104). Tú eliges el tipo (HDD, SSD estándar, SSD Premium, Ultra) y el tamaño. Por dentro son page blobs, pero en cuentas que maneja Azure y que no ves.",
   cu:"Siempre que crees una VM: hoy todos los discos son administrados.",
   tr:"Si la pregunta dice \"tipo de disco\" → sección 4 (HDD, SSD, Ultra). Si dice \"cuenta de almacenamiento\" → sección 2. La forma antigua (disco no administrado en tu cuenta Premium Page Blobs) se retiró en septiembre de 2025.",cl:"\"tipo de disco\", \"sin gestionar cuentas de almacenamiento\" → disco administrado"},
  // Cuenta Standard GPv2 con los 4 servicios
@@ -407,6 +407,10 @@ function dibujar(){
     g.onclick=()=>tocar(e.id);
     g.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();tocar(e.id)}};
   });
+  // Una VM tiene dos partes: la caja es la MÁQUINA (CPU + RAM) y los discos de adentro son DATOS
+  const dv="font-family:var(--f-mono);font-size:9.5px;font-weight:700;fill:var(--ink)";
+  texto(545,281,"VM = MÁQUINA (CPU + RAM, corre)","",svg).setAttribute("style",dv);
+  texto(545,294,"discos = DATOS (VHD) → LRS/ZRS","",svg).setAttribute("style",dv);
   // Flechas de acceso, encima de las piezas
   AR.forEach(a=>{
     const on=act&&act.has(a.id);
