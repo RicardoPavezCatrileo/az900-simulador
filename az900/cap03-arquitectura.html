@@ -105,6 +105,14 @@
         <li>Separadas entre sí y unidas por un enlace de baja latencia, dentro de <b>la misma región</b>.</li>
         <li><b>No todas las regiones</b> tienen zonas. Ejemplos con 3: Este de EE. UU., Oeste de Europa, Sudeste Asiático, Sur de Brasil.</li>
       </ul></div>
+      <div class="card"><h3>Las zonas protegen dos cosas: datos y máquinas</h3><ul>
+        <li>Son <b>dos familias separadas que no se mezclan</b>: <b>DATOS</b> (cuenta de almacenamiento) → LRS · ZRS · GRS · GZRS; <b>MÁQUINAS</b> (VMs, la app) → conjunto de disponibilidad · zonas de disponibilidad · otra región.</li>
+        <li>Se cae un <b>rack</b>: datos → LRS (3 copias en 1 centro de datos, PDF pág. 141) · VMs → conjunto de disponibilidad (racks del mismo centro de datos).</li>
+        <li>Se cae un <b>centro de datos</b> (la zona): datos → ZRS (1 copia por zona, pág. 142) · VMs → <b>zonas de disponibilidad</b> (al menos 2, pág. 80).</li>
+        <li>Se cae la <b>región</b>: datos → GRS · GZRS (págs. 143–144) · VMs → la región emparejada (Site Recovery).</li>
+        <li>En el examen, 2 pasos: <b>1) ¿datos o máquinas?</b> (descarta la otra familia) <b>2) ¿qué se cae?</b> (rack, centro de datos, región). Ojo: escalar (up/out, págs. 77–79) es para tener <b>más capacidad</b>; zonas y conjuntos, para <b>sobrevivir a fallas</b>.</li>
+        <li><i>El conjunto de disponibilidad no está en el PDF; sí en Microsoft Learn</i> (el examen lo usa como distractor).</li>
+      </ul></div>
       <div class="card"><h3>Puntos de presencia (PoP)</h3><ul>
         <li>Punto físico de interconexión entre redes para entregar contenido rápido y confiable.</li>
         <li>Menos latencia y alcance global: entregan desde un punto cercano al usuario.</li>
