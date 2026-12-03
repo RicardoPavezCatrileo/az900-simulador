@@ -355,17 +355,29 @@ function dibujar(){
   // Regiones y zonas
   const br=nodo("g",{class:"region br"});nodo("rect",{x:20,y:60,width:910,height:790,rx:12},br);texto(32,78,"Brazil South · región primaria · 3 zonas","",br);
   for(let i=0;i<3;i++){const z=nodo("g",{class:"zona"});nodo("rect",{x:215+i*235,y:660,width:225,height:178,rx:8},z);texto(225+i*235,678,"Zona "+(i+1)+" · centro de datos","",z);
-    // Qué hay que tener según lo que se cae: DATOS (Storage) y MÁQUINAS (VMs), una zona por nivel de falla
-    const st="font-family:var(--f-mono);font-size:10px;fill:var(--muted)",fu="font-family:var(--f-body);font-size:11px;font-weight:700;fill:var(--ink)";
-    const N=[["si cae 1 RACK del edificio:","datos → LRS (3 copias, 3 racks)","VMs → conjunto de disponibilidad"],
-      ["si cae 1 EDIFICIO (la zona):","datos → ZRS (1 copia por zona)","VMs → zonas de disponibilidad"],
-      ["si cae la REGIÓN entera:","datos → GRS · GZRS (copia →)","VMs → otra región (Site Recovery)"]][i];
-    texto(225+i*235,697,N[0],"",z).setAttribute("style",fu);
-    texto(225+i*235,712,N[1],"",z).setAttribute("style",st);
-    texto(225+i*235,726,N[2],"",z).setAttribute("style",st);
-    const B=i<2?["copia ↑ = ZRS (datos)","VM web "+(i+1)+" ↑ = zona de disponib. (VMs)"]:["escalar up/out = MÁS capacidad","zonas y conjuntos = SOBREVIVIR"];
-    texto(225+i*235,812,B[0],"",z).setAttribute("style",st);
-    texto(225+i*235,828,B[1],"",z).setAttribute("style",st)}
+    // Qué hay que tener según lo que se cae, en dos columnas: MÁQUINAS (VMs) y DATOS (lo que guarda la cuenta)
+    // Íconos: <g data-icono> (en el HTML, un cuadrito con sigla; tools/drawio-svg.js lo cambia por el ícono oficial)
+    const x0=215+i*235,st="font-family:var(--f-mono);font-size:10px;fill:var(--muted)",fu="font-family:var(--f-body);font-size:11px;font-weight:700;fill:var(--ink)",
+      fc="font-family:var(--f-body);font-size:9.5px;font-weight:700;letter-spacing:.04em;fill:var(--ink)",fr="font-family:var(--f-mono);font-size:10px;font-weight:700;fill:var(--ink)";
+    const ico=(x,y,s,ic,sig)=>{const g=nodo("g",{"data-icono":ic,"data-x":x,"data-y":y,"data-s":s},z);
+      nodo("rect",{x,y,width:s,height:s,rx:3,style:"fill:var(--surface);stroke:var(--line)"},g);
+      texto(x+s/2,y+s/2+3,sig,"",g,"middle").setAttribute("style","font-family:var(--f-mono);font-size:6.5px;fill:var(--muted)")};
+    const T=[["si cae 1 RACK del edificio:",["conjunto de","disponibilidad"],["LRS (3 copias,","3 racks)"]],
+      ["si cae 1 EDIFICIO (la zona):",["zonas de","disponibilidad"],["ZRS (1 copia","por zona)"]],
+      ["si cae la REGIÓN entera:",["otra región","Site Recovery"],["GRS · GZRS","(copia →)"]]][i];
+    texto(x0+10,697,T[0],"",z).setAttribute("style",fu);
+    texto(x0+10,716,"MÁQUINAS","",z).setAttribute("style",fc);
+    ico(x0+10,722,24,"compute/Virtual_Machine","VM");
+    texto(x0+10,764,T[1][0],"",z).setAttribute("style",fr);texto(x0+10,777,T[1][1],"",z).setAttribute("style",fr);
+    texto(x0+140,716,"DATOS","",z).setAttribute("style",fc);
+    [["general/Image","img"],["general/Storage_Azure_Files","files"],["management_governance/Activity_Log","logs"],["compute/Disks","vhd"]]
+      .forEach(([ic,sig],k)=>ico(x0+140+k*20,724,17,ic,sig));
+    texto(x0+140,764,T[2][0],"",z).setAttribute("style",fr);texto(x0+140,777,T[2][1],"",z).setAttribute("style",fr);
+    const B=[["imagen · archivos · logs · VHD = DATOS","BD Azure SQL: redundancia propia"],
+      ["copia ↑ = ZRS (datos)","VM web 2 ↑ = zona de disponib. (VMs)"],
+      ["escalar up/out = MÁS capacidad","zonas y conjuntos = SOBREVIVIR"]][i];
+    texto(x0+10,812,B[0],"",z).setAttribute("style",st);
+    texto(x0+10,828,B[1],"",z).setAttribute("style",st)}
   const us=nodo("g",{class:"region us"});nodo("rect",{x:945,y:600,width:280,height:250,rx:12},us);texto(957,618,"South Central US · región emparejada","",us);
   const dc=nodo("g",{class:"zona"});nodo("rect",{x:960,y:630,width:250,height:208,rx:8,style:"stroke:var(--rus);fill:color-mix(in srgb,var(--rus) 9%,transparent)"},dc);
   texto(970,648,"centro de datos · copia LRS","",dc).setAttribute("style","fill:var(--rus)");

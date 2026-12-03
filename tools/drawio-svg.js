@@ -88,6 +88,11 @@ const fuente=f=>/Mono|Consolas/.test(f)?"Consolas":"Segoe UI";
       if(tag==="defs"||tag==="style"||tag==="textarea")continue;
       const cs=getComputedStyle(e);
       if(cs.display==="none")continue;
+      if(tag==="g"&&e.hasAttribute("data-icono")){   // ícono suelto (la página dibuja un cuadrito con sigla): el oficial de Azure
+        const n=k=>+e.getAttribute("data-"+k);
+        dest.push({x:n("x")+ox,y:n("y")+oy,w:n("s"),h:n("s"),st:`image;aspect=fixed;html=1;points=[];image=img/lib/azure2/${e.getAttribute("data-icono")}.svg;`,v:""});
+        continue;
+      }
       if(tag==="g"){
         let dx=ox,dy=oy;const m=(e.getAttribute("transform")||"").match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)/);
         if(m){dx+=+m[1];dy+=+m[2]}
