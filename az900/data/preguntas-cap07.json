@@ -238,5 +238,11 @@
     "opciones": ["Almacenamiento con redundancia geográfica (GRS)", "Almacenamiento con redundancia de zona geográfica (GZRS)", "Almacenamiento con redundancia local (LRS)", "Almacenamiento con redundancia de zona (ZRS)"],
     "correcta": 2,
     "explicacion": "\"No crítico\" + \"no requiere alta disponibilidad\" + \"coste-efectiva\" = LRS: 3 copias en UN centro de datos, la más barata. Trampa: ZRS reparte las copias en 3 zonas para sobrevivir a la caída de un centro de datos, o sea, ES alta disponibilidad y cuesta más. Orden de precio: LRS < ZRS < GRS < GZRS (las RA- un poco más)."
+  },
+  {
+    "pregunta": "Al crear una nueva cuenta de almacenamiento destinada a alojar Azure Files, necesitas seleccionar una opción de redundancia resiliente a fallos de una zona sin afectar la disponibilidad del servicio, minimizando los costes tanto como sea posible. ¿Cuál opción de redundancia deberías elegir?",
+    "opciones": ["Almacenamiento con redundancia de zona (ZRS)", "Almacenamiento con redundancia de zona geográfica (GZRS)", "Almacenamiento con redundancia local (LRS)", "Almacenamiento con redundancia geográfica (GRS)"],
+    "correcta": 0,
+    "explicacion": "\"Resiliente a la caída de una ZONA\" + \"sin afectar la disponibilidad\" + \"lo más barato\" = ZRS: 3 copias en 3 zonas de la misma región; si cae una, las otras siguen respondiendo. Trampas: GRS guarda la primaria en LRS (un solo centro de datos): si cae esa zona, el servicio se interrumpe hasta hacer conmutación por error a la secundaria; GZRS sí resiste, pero cuesta más (agrega otra región); LRS no resiste la caída de la zona. Regla: \"zona\" → ZRS; \"región\" → GRS/GZRS."
   }
 ]
