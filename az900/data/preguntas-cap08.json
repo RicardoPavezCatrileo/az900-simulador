@@ -194,5 +194,14 @@
     ],
     "correcta": 2,
     "explicacion": "Entrar a apps de terceros (Salesforce, Dropbox…) con la cuenta de Entra ID = SSO. Trampa: Entra Connect SINCRONIZA los usuarios del AD local hacia Entra ID (crea la cuenta en la nube), pero no es lo que te deja entrar a otras apps; el acceso condicional decide SI entras según señales; Policy es de recursos. Fallada en el examen de prueba 6."
+  },
+  {
+    "pregunta": "Para implementar la autenticación multifactor (MFA) de Microsoft Entra, ¿debes sincronizar las identidades locales con la nube?",
+    "opciones": [
+      "No",
+      "Sí"
+    ],
+    "correcta": 0,
+    "explicacion": "No: MFA funciona con identidades creadas directamente en la nube (solo en Entra ID) y también con identidades sincronizadas o federadas desde el AD local. Entra Connect facilita administrar usuarios híbridos, pero no es requisito de MFA. Trampa: en el mapa, Connect está en el flujo de identidad de los empleados, pero un usuario solo-nube también usa MFA. Fallada en el examen de prueba 6."
   }
 ]
