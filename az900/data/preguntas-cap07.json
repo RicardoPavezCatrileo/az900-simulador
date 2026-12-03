@@ -232,5 +232,11 @@
     "opciones": ["Premium Page Blobs", "Premium File Shares (archivos compartidos Premium)", "Premium Block Blobs", "Standard General-Purpose v2"],
     "correcta": 1,
     "explicacion": "'Servidor de archivos' + 'recursos compartidos' = Azure Files, y NFS (Linux) solo se ofrece en cuentas Premium File Shares; Standard GPv2 da Azure Files solo por SMB. Trampa: Premium Page Blobs es para discos de VM (page = discos), no para compartir archivos; Premium Block Blobs es para objetos con baja latencia. Que NFS exija Premium no está en el PDF; sí en Microsoft Learn."
+  },
+  {
+    "pregunta": "Si estás creando una nueva cuenta de almacenamiento para datos empresariales no críticos, que no requieren alta disponibilidad y buscas una opción de redundancia coste-efectiva, ¿cuál opción de redundancia deberías seleccionar?",
+    "opciones": ["Almacenamiento con redundancia geográfica (GRS)", "Almacenamiento con redundancia de zona geográfica (GZRS)", "Almacenamiento con redundancia local (LRS)", "Almacenamiento con redundancia de zona (ZRS)"],
+    "correcta": 2,
+    "explicacion": "\"No crítico\" + \"no requiere alta disponibilidad\" + \"coste-efectiva\" = LRS: 3 copias en UN centro de datos, la más barata. Trampa: ZRS reparte las copias en 3 zonas para sobrevivir a la caída de un centro de datos, o sea, ES alta disponibilidad y cuesta más. Orden de precio: LRS < ZRS < GRS < GZRS (las RA- un poco más)."
   }
 ]
