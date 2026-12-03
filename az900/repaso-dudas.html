@@ -116,7 +116,7 @@ const D=[
  ["Orquestar contenedores, Kubernetes, microservicios","AKS","ACI (un contenedor suelto)"],
  ["Ventajas de Azure Functions — fallada 2 veces","Escala sola + sin infraestructura que gestionar","\"Sin tiempos de espera\", \"siempre en ejecución\""],
  ["Fallos de hardware o actualizaciones","Conjunto de disponibilidad","Zona de disponibilidad"],
- ["Falla un centro de datos completo","Zonas de disponibilidad","ZRS (es redundancia de Storage, no de VMs)"],
+ ["Falla un centro de datos completo (VMs, la app sigue) — fallada 2 veces","Zonas de disponibilidad","ZRS y LRS (son redundancia de Storage, no de VMs), conjunto de disponibilidad (racks del MISMO centro de datos)"],
  ["Zonas de disponibilidad: ¿qué es cierto? (elige 2) — fallada 2 veces","Mínimo 3 por región + cada una con energía, refrigeración y red propias","Aislar VMs DENTRO de un centro de datos (eso es conjunto de disponibilidad), zonas en distintas geografías (están en la MISMA región)"],
  ["Aislar una VM de otras VMs","VNet (red) · Dedicated Host si pide aislamiento físico","IP pública, Load Balancer"]]],
 ["3 · Red","cap06",[
