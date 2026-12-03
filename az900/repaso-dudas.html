@@ -139,6 +139,7 @@ const D=[
 ["5 · Almacenamiento","cap07",[
  ["Datos no críticos, SIN alta disponibilidad, lo más barato","LRS (3 copias en 1 centro de datos)","ZRS (3 zonas = alta disponibilidad, cuesta más)"],
  ["Resistir la caída de una ZONA sin cortar el servicio, lo más barato","ZRS (3 zonas, misma región)","GRS (su primaria es LRS: si cae la zona, hay que hacer failover), GZRS (sirve pero cuesta más)"],
+ ["Copiar blobs/datos con LÍNEA DE COMANDOS, en scripts, periódicamente","AzCopy","Azure File Sync (sincroniza un servidor de archivos Windows con Azure Files), Storage Explorer (GUI), Data Box (TB sin red)"],
  ["Herramienta instalada, GUI, arrastrar y soltar","Azure Storage Explorer","AzCopy (línea de comandos; Storage Explorer la usa por dentro)"],
  ["Imágenes o datos no estructurados servidos en la web","Blob Storage","Azure Files"],
  ["Casos de uso de Blob (elige DOS)","Ver imágenes o documentos en el navegador (por URL) y guardar backups para restaurar","Montar una unidad compartida en varias VMs (eso es Files), hospedar ASPX (código que se ejecuta → App Service)"],

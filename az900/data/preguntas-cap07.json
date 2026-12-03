@@ -244,5 +244,16 @@
     "opciones": ["Almacenamiento con redundancia de zona (ZRS)", "Almacenamiento con redundancia de zona geográfica (GZRS)", "Almacenamiento con redundancia local (LRS)", "Almacenamiento con redundancia geográfica (GRS)"],
     "correcta": 0,
     "explicacion": "\"Resiliente a la caída de una ZONA\" + \"sin afectar la disponibilidad\" + \"lo más barato\" = ZRS: 3 copias en 3 zonas de la misma región; si cae una, las otras siguen respondiendo. Trampas: GRS guarda la primaria en LRS (un solo centro de datos): si cae esa zona, el servicio se interrumpe hasta hacer conmutación por error a la secundaria; GZRS sí resiste, pero cuesta más (agrega otra región); LRS no resiste la caída de la zona. Regla: \"zona\" → ZRS; \"región\" → GRS/GZRS."
+  },
+  {
+      "pregunta": "Necesitas transferir periódicamente pequeñas cantidades de datos desde almacenamiento blob a Azure Storage y prefieres una utilidad de línea de comandos que pueda incorporarse a scripts. ¿Qué herramienta usas?",
+      "opciones": [
+        "AzCopy",
+        "Azure Data Box",
+        "Azure File Sync",
+        "Azure Storage Explorer"
+      ],
+      "correcta": 0,
+      "explicacion": "Línea de comandos + scripts + copiar blobs/archivos = AzCopy (azcopy copy / azcopy sync). Trampa: Azure File Sync SINCRONIZA un servidor de archivos Windows local con Azure Files (no copia blobs ni es para scripts); Storage Explorer es la GUI; Data Box es el disco físico para TERABYTES sin red. Fallada en el examen de prueba 6."
   }
 ]
