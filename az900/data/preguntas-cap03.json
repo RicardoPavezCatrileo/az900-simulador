@@ -166,5 +166,11 @@
     "opciones": ["Una suscripción", "Un recurso", "Un grupo de recursos", "Un contenedor"],
     "correcta": 1,
     "explicacion": "La cuenta de almacenamiento es un recurso: una instancia de un servicio que creas (como una VM, una VNet o una base de datos). Jerarquía: grupo de administración → suscripción → grupo de recursos → recurso. Trampas: el grupo de recursos CONTIENE recursos (la cuenta vive dentro de uno), pero no es la cuenta; un contenedor de blobs vive DENTRO de la cuenta (cuenta → contenedor → blob); la suscripción está más arriba y factura."
+  },
+  {
+    "pregunta": "Menciona dos ventajas exclusivas de utilizar Azure Government Cloud (Selecciona DOS respuestas)",
+    "opciones": ["Regiones dedicadas para el aislamiento de datos gubernamentales", "Personal con autorización especial", "Acceso a Compliance Manager para cumplimiento normativo", "Hosts dedicados"],
+    "correcta": [0, 1],
+    "explicacion": "Azure Government es una nube soberana de EE. UU. solo para agencias de gobierno y sus socios: centros de datos y regiones físicamente aisladas de la nube pública, operadas por personal estadounidense con verificación de antecedentes (autorización especial). Trampa: lo EXCLUSIVO es lo que no existe en la nube pública; los hosts dedicados (Azure Dedicated Host) y Compliance Manager (Microsoft Purview) también están en Azure normal, así que no son ventajas exclusivas. No está en el PDF el detalle del personal; sí en Microsoft Learn."
   }
 ]
