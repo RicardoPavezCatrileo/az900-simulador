@@ -183,5 +183,16 @@
     "opciones": ["Únicamente una cuenta Microsoft", "Una cuenta con un proveedor de identidad reconocido", "Una política de acceso condicional configurada", "Una cuenta de correo electrónico válida"],
     "correcta": 1,
     "explicacion": "Con B2B (Entra External ID) el invitado entra con SU identidad de un proveedor que Entra ID reconoce: otra cuenta de Entra ID (trabajo o escuela), cuenta Microsoft, Google, Facebook o un proveedor SAML/WS-Fed. Trampas: no tiene que ser SOLO cuenta Microsoft; el acceso condicional es algo que TÚ configuras para controlar al invitado (p. ej., exigirle MFA), no un requisito para que use sus credenciales; y con un correo cualquiera no \"reutiliza credenciales\": recibe un código de un solo uso. No está en el PDF el detalle de los proveedores; sí en Microsoft Learn."
+  },
+  {
+    "pregunta": "¿Cuál es el nombre de la característica de Azure que permite iniciar sesión en aplicaciones de terceros utilizando las credenciales de Microsoft Entra ID?",
+    "opciones": [
+      "Azure Policy",
+      "Microsoft Entra Connect",
+      "Inicio de sesión único (SSO)",
+      "Política de acceso condicional"
+    ],
+    "correcta": 2,
+    "explicacion": "Entrar a apps de terceros (Salesforce, Dropbox…) con la cuenta de Entra ID = SSO. Trampa: Entra Connect SINCRONIZA los usuarios del AD local hacia Entra ID (crea la cuenta en la nube), pero no es lo que te deja entrar a otras apps; el acceso condicional decide SI entras según señales; Policy es de recursos. Fallada en el examen de prueba 6."
   }
 ]
