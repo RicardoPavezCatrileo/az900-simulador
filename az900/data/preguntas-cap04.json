@@ -118,5 +118,20 @@
     "opciones": ["Azure CLI", "Azure CLI desde dispositivos Chromebook", "Azure PowerShell", "Azure Cloud Shell a través del portal de Azure"],
     "correcta": [2, 3],
     "explicacion": "Scripts de PowerShell (.ps1, cmdlets como New-AzVM) = Azure PowerShell (instalado en Windows, Linux o macOS) o Cloud Shell, que en el portal ofrece PowerShell además de Bash. Trampa: Azure CLI tiene sus propios comandos (az vm create) y se usa sobre todo desde Bash; aunque corra dentro de una consola de PowerShell, no es la herramienta que ejecuta scripts de PowerShell. \"CLI desde Chromebook\" es la misma trampa (en un Chromebook usarías Cloud Shell en el navegador)."
+  },
+  {
+    "pregunta": "¿En qué aspectos Azure Advisor puede asistir con respecto a las tareas en Azure? (Selecciona TRES respuestas)",
+    "opciones": [
+      "Ofrece recomendaciones para mejorar la excelencia operativa",
+      "Genera estimaciones detalladas de costos para múltiples implementaciones de recursos en Azure",
+      "Sugiere estrategias de ahorro para recursos existentes, como comprar instancias reservadas para VMs de uso prolongado",
+      "Identifica medidas para fortalecer la postura de seguridad"
+    ],
+    "correcta": [
+      0,
+      2,
+      3
+    ],
+    "explicacion": "Advisor revisa tus recursos YA CREADOS y recomienda en 5 categorías: costo (p. ej. reservas o bajar el tamaño de una VM infrautilizada), seguridad, confiabilidad, rendimiento y excelencia operativa. Trampa: \"estimaciones detalladas de costos para implementaciones\" es la CALCULADORA DE PRECIOS (antes de crear). Regla por momento: TCO antes de migrar · calculadora de precios antes de crear · Cost Management y Advisor después (lo que ya gastas). Fallada en el examen de prueba 6."
   }
 ]
