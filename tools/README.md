@@ -71,7 +71,7 @@ Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con e
 5. Borrar `az900/_poster.html`.
 
 - Primera versión: 27 nov 2026.
-- 2 dic 2026: `tools/poster-storage-estilo.js` le da el estilo del póster de la arquitectura (cajas blancas con franja de color a la izquierda, título oscuro, subtítulo mono gris, marcos grises punteados, sin "?"; regiones y zonas con su color) sin mover piezas, y pasa la etiqueta AZ-104 del scale set arriba a la derecha. Ese día las flechas REST (x 350) y SMB (x 512) se separaron de URL · REST en la página.
+- 2 dic 2026: `tools/poster-storage-estilo.js` le da el estilo del póster de la arquitectura (cajas blancas con franja de color a la izquierda, título oscuro, subtítulo mono gris, marcos grises punteados, sin "?"; regiones y zonas con su color) sin mover piezas, y pasa la etiqueta AZ-104 del scale set arriba a la derecha. Ese día las flechas REST (x 350) y SMB (x 512) se separaron de URL · REST en la página. También ese día la "Regla del examen" sumó "Blob: navegador y backups · Files: se monta" (cabe una sola línea más antes del recuadro de South Central US).
 
 # Póster del laboratorio de conectividad (`.drawio`)
 

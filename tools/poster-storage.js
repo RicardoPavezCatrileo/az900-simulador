@@ -14,7 +14,7 @@ function poster(){
   const NS="http://www.w3.org/2000/svg",W=1372,H=970,DX=66,DY=72;
   // Instrucciones de la página → regla del examen
   svg.querySelectorAll("text").forEach(t=>{if(/^(toca LRS|\(abajo a la|ver dónde quedan)/.test(t.textContent))t.remove()});
-  [["Regla del examen:","nota fuerte"],["\"tipo de disco\" → sección 4","nota"],["\"cuenta de almacenamiento\" → sección 2","nota"],["Hot/Cool/Cold/Archive → solo Block (GPv2)","nota"]]
+  [["Regla del examen:","nota fuerte"],["\"tipo de disco\" → sección 4","nota"],["\"cuenta de almacenamiento\" → sección 2","nota"],["Hot/Cool/Cold/Archive → solo Block (GPv2)","nota"],["Blob: navegador y backups · Files: se monta","nota"]]
     .forEach(([s,c],i)=>texto(950,532+i*16,s,c));
   const P=["fill","stroke","stroke-width","stroke-dasharray","stroke-linejoin","opacity","font-family","font-size","font-weight","letter-spacing","paint-order"];
   const copia=svg.cloneNode(true);

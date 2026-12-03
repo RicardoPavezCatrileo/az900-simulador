@@ -174,7 +174,7 @@ const EL=[
  {id:"blob",k:"marco",c:"--c-blob",g:[1,3],n:1,x:55,y:456,w:612,h:174,t:"Blob · contenedor fotos/",s:"objetos por URL: https://stcontoso.blob.core.windows.net/fotos/…",
   q:"Objetos no estructurados (fotos, videos, documentos, backups, logs) dentro de contenedores, que se leen por URL o API REST.",
   cu:"Las fotos que suben los usuarios, los backups y los logs de la web.",
-  tr:"Blob no se monta como unidad de red compartida: eso es Files.",cl:"\"no estructurado\", \"objetos\", \"URL\" → Blob"},
+  tr:"Blob no se monta como unidad de red compartida: eso es Files. Tampoco ejecuta código (ASPX → App Service): solo entrega archivos tal cual (sitio web estático sí).",cl:"\"no estructurado\", \"objetos\", \"URL\" → Blob"},
  {id:"block",k:"marco",c:"--c-blob",g:[1],x:68,y:504,w:400,h:116,t:"Block blob",s:"fotos y backups · el único con niveles",
   q:"El tipo de blob normal: el archivo se sube en bloques y se lee completo. Las fotos y los backups de Contoso son block blobs.",
   cu:"Casi todo lo que guardas en Blob. Es el único que tiene niveles de acceso, y solo en Standard GPv2.",
