@@ -155,7 +155,7 @@ const D=[
  ["App NTLM + dominio ACTUAL + eliminar todo lo local","DC en una VM de Azure","AD local + Entra Connect (choca con 'eliminar lo local'), Entra Domain Services (dominio nuevo)"],
  ["App NTLM + dominio actual, sin pedir eliminar lo local (selecciona 2)","DC en una VM de Azure + AD local con Entra Connect","Entra Domain Services"],
  ["GPO o LDAP, todo en la nube, mínimo esfuerzo","Entra Domain Services","Entra ID + SSO"],
- ["App moderna con OAuth 2.0 / SAML","Entra ID + SSO","AD local + Entra Connect"],
+ ["App moderna con OAuth 2.0 / SAML (aunque corra en una VM) — fallada 2 veces","Entra ID + SSO","AD local + Entra Connect, DC en una VM (más servidores y costo)"],
  ["Sincronizar el AD local con Entra ID: dónde se instala","Entra Connect, en un servidor LOCAL (on-premises)","Instalarlo en Azure o \"ejecutarlo\" desde Entra ID; Entra Domain Services (crea otro dominio)"],
  ["¿Puede iniciar sesión? (ubicación, dispositivo, MFA)","Acceso condicional (Entra ID P1)","Azure Policy"],
  ["Función de las políticas de acceso condicional — fallada 2 veces","Componente de Entra ID: condiciones (señales) para conceder o bloquear el acceso","Roles por tiempo y con aprobación (es PIM, Entra ID P2)"],
