@@ -425,12 +425,25 @@ function dibujar(){
 function leyenda(){
   texto(950,30,"Las 5 secciones de la guía","titulo-ley");
   LEY.forEach(([n,a,b],i)=>{
-    const y=58+i*50,g=nodo("g",{class:"leyenda"+(seccion===n&&modo==="estudiar"?" on":""),tabindex:0,role:"button"});
+    const y=58+i*46,g=nodo("g",{class:"leyenda"+(seccion===n&&modo==="estudiar"?" on":""),tabindex:0,role:"button"});
     numero(962,y,n,g);texto(980,y+4,a,"a",g);texto(980,y+20,b,"b",g);
     g.onclick=()=>{if(modo!=="estudiar")return;ponerSeccion(seccion===n?0:n)};
     g.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();g.onclick()}};
   });
-  const t=texto(950,316,"","nota");t.innerHTML=`<tspan style="fill:var(--bad);font-weight:600">AZ-104</tspan> = va más allá del AZ-900`;
+  // Antes de todo: una VM tiene dos partes (la MÁQUINA corre; el disco son DATOS). La nota AZ-104 queda en los colores de abajo
+  const vm=nodo("g",{class:"vm-partes"}),
+    fu="font-family:var(--f-body);font-size:11px;font-weight:700;fill:var(--ink)",
+    fr="font-family:var(--f-mono);font-size:9.5px;font-weight:700;fill:var(--ink)";
+  texto(950,282,"Una VM tiene dos partes:","",vm).setAttribute("style",fu);
+  const ic=nodo("g",{"data-icono":"compute/Virtual_Machine","data-x":950,"data-y":299,"data-s":24},vm);
+  nodo("rect",{x:950,y:299,width:24,height:24,rx:3,style:"fill:var(--surface);stroke:var(--line)"},ic);
+  texto(962,314,"VM","",ic,"middle").setAttribute("style","font-family:var(--f-mono);font-size:6.5px;fill:var(--muted)");
+  nodo("rect",{x:982,y:289,width:112,height:22,rx:3,style:"fill:var(--surface);stroke:var(--c-cmp);stroke-width:1.5"},vm);
+  nodo("rect",{x:982,y:313,width:112,height:22,rx:3,style:"fill:var(--surface);stroke:var(--c-disk);stroke-width:1.5"},vm);
+  texto(1038,304,"CPU + RAM","",vm,"middle").setAttribute("style",fr);
+  texto(1038,328,"disco (VHD)","",vm,"middle").setAttribute("style",fr);
+  texto(1100,304,"← MÁQUINA (corre)","",vm).setAttribute("style",fr);
+  texto(1100,328,"← DATOS (SO + datos)","",vm).setAttribute("style",fr);
 }
 
 // Copias según la redundancia elegida
