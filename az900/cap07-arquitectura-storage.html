@@ -338,6 +338,9 @@ let modo="estudiar",sel=null,red="gzrs",ra=false,seccion=0,rec=null;
 let cola=[],pos=0,aciertos=0,fallo=false,ubicadas=new Set();
 
 function nodo(tag,at,padre){const n=document.createElementNS(NS,tag);for(const k in at)n.setAttribute(k,at[k]);(padre||svg).appendChild(n);return n}
+// Marca 1 (máquina, gris) o 2 (datos, morado): cuadrito que une el dibujo "Una VM tiene dos partes" con las columnas de las zonas
+function marca(x,y,n,c,padre){const g=nodo("g",{},padre);nodo("rect",{x,y,width:14,height:14,rx:3,style:`fill:var(${c});stroke:var(${c})`},g);
+  texto(x+7,y+11,String(n),"",g,"middle").setAttribute("style","font-family:var(--f-body);font-size:10px;font-weight:700;fill:#fff")}
 function texto(x,y,t,cls,padre,anchor){const n=nodo("text",{x,y,class:cls,"text-anchor":anchor||"start"},padre);n.textContent=t;return n}
 function numero(x,y,n,padre){const g=nodo("g",{class:"num"},padre);nodo("circle",{cx:x,cy:y,r:10},g);texto(x,y+4.2,n,"",g,"middle")}
 
@@ -366,10 +369,10 @@ function dibujar(){
       ["si cae 1 EDIFICIO (la zona):",["zonas de","disponibilidad"],["ZRS (1 copia","por zona)"]],
       ["si cae la REGIÓN entera:",["otra región","Site Recovery"],["GRS · GZRS","(copia →)"]]][i];
     texto(x0+10,697,T[0],"",z).setAttribute("style",fu);
-    texto(x0+10,716,"MÁQUINAS","",z).setAttribute("style",fc);
+    marca(x0+10,705,1,"--c-cmp",z);texto(x0+28,716,"MÁQUINAS","",z).setAttribute("style",fc);
     ico(x0+10,722,24,"compute/Virtual_Machine","VM");
     texto(x0+10,764,T[1][0],"",z).setAttribute("style",fr);texto(x0+10,777,T[1][1],"",z).setAttribute("style",fr);
-    texto(x0+140,716,"DATOS","",z).setAttribute("style",fc);
+    marca(x0+140,705,2,"--c-disk",z);texto(x0+158,716,"DATOS","",z).setAttribute("style",fc);
     [["general/Image","img"],["general/Storage_Azure_Files","files"],["management_governance/Activity_Log","logs"],["compute/Disks","vhd"]]
       .forEach(([ic,sig],k)=>ico(x0+140+k*20,724,17,ic,sig));
     texto(x0+140,764,T[2][0],"",z).setAttribute("style",fr);texto(x0+140,777,T[2][1],"",z).setAttribute("style",fr);
@@ -440,8 +443,9 @@ function leyenda(){
   texto(962,314,"VM","",ic,"middle").setAttribute("style","font-family:var(--f-mono);font-size:6.5px;fill:var(--muted)");
   nodo("rect",{x:982,y:289,width:112,height:22,rx:3,style:"fill:var(--surface);stroke:var(--c-cmp);stroke-width:1.5"},vm);
   nodo("rect",{x:982,y:313,width:112,height:22,rx:3,style:"fill:var(--surface);stroke:var(--c-disk);stroke-width:1.5"},vm);
-  texto(1038,304,"CPU + RAM","",vm,"middle").setAttribute("style",fr);
-  texto(1038,328,"disco (VHD)","",vm,"middle").setAttribute("style",fr);
+  marca(987,293,1,"--c-cmp",vm);marca(987,317,2,"--c-disk",vm);
+  texto(1044,304,"CPU + RAM","",vm,"middle").setAttribute("style",fr);
+  texto(1044,328,"disco (VHD)","",vm,"middle").setAttribute("style",fr);
   texto(1100,304,"← MÁQUINA (corre)","",vm).setAttribute("style",fr);
   texto(1100,328,"← DATOS (SO + datos)","",vm).setAttribute("style",fr);
 }
