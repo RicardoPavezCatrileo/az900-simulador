@@ -203,5 +203,16 @@
     ],
     "correcta": 0,
     "explicacion": "No: MFA funciona con identidades creadas directamente en la nube (solo en Entra ID) y también con identidades sincronizadas o federadas desde el AD local. Entra Connect facilita administrar usuarios híbridos, pero no es requisito de MFA. Trampa: en el mapa, Connect está en el flujo de identidad de los empleados, pero un usuario solo-nube también usa MFA. Fallada en el examen de prueba 6."
+  },
+  {
+    "pregunta": "¿Cada cuenta de usuario en Microsoft Entra ID puede tener asignada solo UNA licencia?",
+    "opciones": [
+      "Sí, una sola licencia por cuenta",
+      "No, una cuenta puede tener varias licencias a la vez",
+      "Sí, salvo que el usuario sea Administrador global",
+      "No, pero solo los usuarios invitados (B2B) pueden tener varias"
+    ],
+    "correcta": 1,
+    "explicacion": "No: una misma cuenta puede tener varias licencias a la vez, por ejemplo Microsoft Entra ID P2 + Microsoft 365 E3 + Power BI Pro. Cada licencia habilita un producto distinto y se asigna al usuario o a un grupo. Trampa: la palabra \"solo\"; lo que sí es por usuario es el cobro de cada licencia, no el límite. El rol (Administrador global, invitado) no cambia esto. Licencias: PDF de AZ-104, págs. 48–54, y Microsoft Learn."
   }
 ]
