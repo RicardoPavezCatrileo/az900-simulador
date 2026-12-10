@@ -143,7 +143,7 @@ const D=[
  ["Alta disponibilidad ante la caída de una ZONA y también de una REGIÓN","GZRS (ZRS en la primaria + LRS en la secundaria)","GRS (su primaria es LRS: no resiste la zona sin failover), ZRS (no cubre la región)"],
  ["Copiar blobs/datos con LÍNEA DE COMANDOS, en scripts, periódicamente","AzCopy","Azure File Sync (sincroniza un servidor de archivos Windows con Azure Files), Storage Explorer (GUI), Data Box (TB sin red)"],
  ["Herramienta instalada, GUI, arrastrar y soltar","Azure Storage Explorer","AzCopy (línea de comandos; Storage Explorer la usa por dentro)"],
- ["Imágenes o datos no estructurados servidos en la web","Blob Storage","Azure Files"],
+ ["Archivos NO ESTRUCTURADOS (imágenes, videos) servidos en páginas web — fallada 2 veces","Blob Storage (cada blob tiene su URL)","Azure Files / File Storage: la palabra \"archivos\" engaña (Files se MONTA como unidad, no se sirve en la web)"],
  ["Casos de uso de Blob (elige DOS)","Ver imágenes o documentos en el navegador (por URL) y guardar backups para restaurar","Montar una unidad compartida en varias VMs (eso es Files), hospedar ASPX (código que se ejecuta → App Service)"],
  ["Unidad de red compartida entre varios PCs, que se monta (SMB)","Azure Files (servicio de archivos)","Blob (se lee por URL, no se monta), disco de VM (es de una sola VM)"],
  ["Blobs pequeños con el rendimiento más rápido (ML)","Premium Block Blobs","Premium Page Blobs"],

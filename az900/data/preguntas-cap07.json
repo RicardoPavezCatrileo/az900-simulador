@@ -213,7 +213,7 @@
     "pregunta": "¿Qué servicio de Azure Storage debe usar para almacenar archivos no estructurados, como imágenes, que se servirán en las páginas web?",
     "opciones": ["Azure Blob Storage", "Azure File Storage", "Azure Queue Storage", "Azure Table Storage"],
     "correcta": 0,
-    "explicacion": "Datos no estructurados (imágenes, video, documentos) servidos por HTTP a un navegador → Blob Storage: cada blob tiene su URL. Trampa: Azure Files también guarda 'archivos', pero es un recurso compartido que se monta como unidad (SMB/NFS) en VMs o PCs, no para servirlo en páginas web. Queue = mensajes entre componentes; Table = datos NoSQL clave-valor. Regla: 'no estructurado' o 'servir por web' → Blob; 'unidad compartida' o 'montar' → Files. Pareja de la 35 y de la de millones de imágenes y videos."
+    "explicacion": "Datos no estructurados (imágenes, video, documentos) servidos por HTTP a un navegador → Blob Storage: cada blob tiene su URL. Trampa: la palabra 'archivos' del enunciado empuja a elegir Azure File Storage (Azure Files), pero ese es un recurso compartido que se monta como unidad (SMB/NFS) en VMs o PCs, no para servirlo en páginas web. Queue = mensajes entre componentes; Table = datos NoSQL clave-valor. Regla: 'no estructurado' o 'servir por web' → Blob; 'unidad compartida' o 'montar' → Files. Pareja de la 35 y de la de millones de imágenes y videos."
   },
   {
     "pregunta": "Si requieres crear una máquina virtual con una capacidad de hasta 64 TB en un solo disco y buscas el máximo rendimiento posible con una latencia inferior al milisegundo, ¿qué tipo de disco debes seleccionar para tu máquina virtual en Azure?",
