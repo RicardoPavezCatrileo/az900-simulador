@@ -266,5 +266,11 @@
     ],
     "correcta": 3,
     "explicacion": "Zona Y región = GZRS: ZRS en la primaria (3 zonas: si cae una, sigue respondiendo sin failover) + LRS en la región secundaria (si cae la región). Trampa: GRS protege de la región, pero su primaria es LRS (un solo centro de datos): si cae la zona, te quedas sin servicio hasta el failover. ZRS solo cubre zonas; LRS, nada. Regla: ¿qué debe sobrevivir? nada → LRS · zona → ZRS · región → GRS · zona Y región → GZRS. Fallada en el examen de prueba 6."
+  },
+  {
+    "pregunta": "Cuando se selecciona la opción de almacenamiento con redundancia geográfica (GRS) en Azure Storage, ¿cuál de las siguientes afirmaciones es verdadera? (Selecciona DOS respuestas)",
+    "opciones": ["GRS ofrece protección contra la pérdida de datos en caso de una falla completa en una región de Azure", "GRS es la opción de redundancia más económica disponible en Azure Storage", "GRS crea un total de seis copias de los datos, distribuidas entre dos regiones de Azure", "GRS está diseñado para proteger únicamente contra fallos que afecten a una zona completa en la región primaria"],
+    "correcta": [0, 2],
+    "explicacion": "GRS = LRS en la región primaria (3 copias) + LRS en la región secundaria (3 copias) = 6 copias en 2 regiones, así que resiste la caída de una región completa. Trampas: la más económica es LRS (3 copias en un solo centro de datos); \"únicamente contra fallos de una zona\" describe a ZRS, y GRS no usa zonas. Regla: la G es de geográfica (otra región) y la Z, de zona; sin G son 3 copias, con G son 6. Fallada en el examen de prueba 6."
   }
 ]
