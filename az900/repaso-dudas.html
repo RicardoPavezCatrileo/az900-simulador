@@ -57,11 +57,21 @@
   </section>
 
   <section>
-    <h2>¿Qué falla? → ¿Qué te protege?</h2>
-<pre class="escalera">Un rack o actualizaciones del SO  →  Conjunto de disponibilidad   (mismo centro de datos)
-Un centro de datos completo       →  Zonas de disponibilidad      (misma región)
-La región entera                  →  Región emparejada / varias regiones
-                                     (si la normativa pide "misma ubicación": zonas, no regiones)</pre>
+    <h2>¿Qué falla? → ¿Qué te protege? Máquinas y datos por separado</h2>
+    <p>Una VM tiene <b>dos partes</b> y cada una se protege distinto: la <b>máquina</b> (CPU + RAM, lo que <b>corre</b>) y los <b>datos</b> (disco, blobs, archivos, lo que se <b>guarda</b>). Primero elige la columna; después, la fila.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>¿Qué se cae?</th><th>MÁQUINAS · que la app siga corriendo</th><th>DATOS · que no se pierdan las copias</th></tr></thead>
+      <tbody>
+        <tr><td>Un <b>rack</b> (o reinicio por actualizaciones)</td><td><b>Conjunto de disponibilidad</b><br>VMs en racks distintos del mismo centro de datos</td><td><b>LRS</b><br>3 copias en un solo centro de datos</td></tr>
+        <tr><td>Un <b>centro de datos</b> completo (una zona)</td><td><b>Zonas de disponibilidad</b><br>VMs en 2 o más zonas de la región</td><td><b>ZRS</b><br>3 copias, una en cada zona</td></tr>
+        <tr><td>La <b>región</b> entera</td><td><b>Otra región</b><br>VMs también en la región emparejada</td><td><b>GRS</b> (6 copias: LRS + LRS)<br><b>GZRS</b> (6 copias: ZRS + LRS) si además debe resistir una zona</td></tr>
+      </tbody></table></div>
+<pre class="escalera" style="margin-top:10px">1 · ¿Corre o se guarda?  "VMs", "servidores", "la aplicación"   →  MÁQUINAS  (descarta lo que termina en RS)
+                         "cuenta de almacenamiento", "copias"   →  DATOS     (descarta conjunto y zonas)
+2 · ¿Qué se cae?         rack · centro de datos · región        →  la fila</pre>
+    <p class="ojo"><b>Por qué se confunden:</b> "zona" aparece en las dos columnas porque son los <b>mismos edificios</b>. Si pones <b>VMs</b> en ellos, son <i>zonas de disponibilidad</i>; si pones <b>copias de datos</b>, es <i>ZRS</i>. Con ZRS los datos sobreviven, pero si la única VM estaba en el edificio caído, la app se detiene.</p>
+    <p class="ojo"><b>Ejemplo:</b> "un conjunto de <b>máquinas virtuales</b>… que la <b>aplicación</b> siga disponible… fallo completo del <b>centro de datos</b>" → máquinas + centro de datos = <b>zonas de disponibilidad</b>. Ojo: aquí "un conjunto de VMs" solo significa "varias VMs", no el conjunto de disponibilidad.</p>
+    <p class="nota">El conjunto de disponibilidad no está en el PDF; sí en Microsoft Learn. Los discos administrados solo admiten LRS o ZRS; GRS y GZRS son de la cuenta de Storage. Si la normativa pide "misma ubicación": zonas, no regiones.</p>
   </section>
 
   <section>
