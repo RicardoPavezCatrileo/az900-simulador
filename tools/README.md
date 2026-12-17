@@ -98,3 +98,9 @@ Es el MISMO póster de la arquitectura con `tools/poster-gobierno.js` cargado de
 3. `draw.io.exe -x -f png -s 3.6 -o docs/gobierno-nsg-drawio-A2.png <temp>/gobierno-nsg.drawio` (con más de ~3.7 pasa el límite de ~33,5 Mpx). Borrar `_poster.html`.
 
 - Si cambia la arquitectura, regenerar también este póster. Primera versión: 17 dic 2026 (pedido tras la pregunta 31 del examen 6: en el póster de la arquitectura no se veía dónde se aplica Policy).
+
+# Póster Entra Connect vs. Entra Domain Services (sobre la arquitectura)
+
+`tools/poster-entra-ds.js` se carga después de `poster-arquitectura.js` (y antes de `drawio-svg.js`): identidad en modo `eds` con el recorrido de identidad encendido, AD DS local y Entra Connect tachados ("✗ se retira"), la flecha Entra DS → VMs app ("LDAP · Kerberos · GPO"), pasos 1–4 en rojo y abajo las dos cadenas (híbrida vs. solo nube) con una tabla comparativa. Hoja 1698×1200 (A2), mapa centrado. Viene de la pregunta "GPO y LDAP, todo en la nube, mínimo esfuerzo" (fallada 4 veces).
+
+**Salida única: `docs/entra-connect-vs-entra-ds-drawio-A2.png`** — mismos pasos que el de gobierno y NSG, con `tools/poster-entra-ds.js`, `--window-size=1698,1200` y `-s 4`. Primera versión: 17 dic 2026.
