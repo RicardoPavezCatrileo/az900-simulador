@@ -86,3 +86,15 @@ Es el MISMO póster de la arquitectura (mismo esqueleto, colores y piezas) con e
 5. Borrar `az900/_poster.html`.
 
 - Primera versión: 27 nov 2026; el mismo día se rehízo con la red de `arquitectura.html` (Red 1 hub, Red 2 con subredes, SQL + Storage) y la leyenda sobre la Red DR.
+
+# Póster de gobierno y NSG (sobre la arquitectura)
+
+Es el MISMO póster de la arquitectura con `tools/poster-gobierno.js` cargado después de `poster-arquitectura.js` (y antes de `drawio-svg.js`): marca en el mapa los ámbitos 1–4 (grupo de administración, suscripción, rg-web, un recurso = Key Vault) y los NSG A–C de snet-web, snet-app y snet-datos; a la derecha, las reglas de entrada y salida de cada NSG, las predeterminadas (65000/65001/65500) y "Cómo se evalúa un NSG"; abajo, la tabla de qué se asigna en cada ámbito (Policy, RBAC, bloqueo, etiquetas y si se hereda), las 4 preguntas en orden (Entra ID → RBAC → Policy → bloqueo) y las trampas del examen. La hoja crece en proporción A2 a 1852×1309; el mapa queda igual.
+
+**Salida única: `docs/gobierno-nsg-drawio-A2.png`.**
+
+1. `python tools/poster-pagina.py arquitectura.html tools/poster-arquitectura.js,tools/poster-gobierno.js,tools/drawio-svg.js _poster.html`
+2. `chrome --headless --user-data-dir=<carpeta-limpia> --window-size=1852,1309 --virtual-time-budget=8000 --dump-dom http://localhost:8000/_poster.html > dom.html` y `python tools/poster-svg.py dom.html <temp>/gobierno-nsg.drawio dioout`
+3. `draw.io.exe -x -f png -s 3.6 -o docs/gobierno-nsg-drawio-A2.png <temp>/gobierno-nsg.drawio` (con más de ~3.7 pasa el límite de ~33,5 Mpx). Borrar `_poster.html`.
+
+- Si cambia la arquitectura, regenerar también este póster. Primera versión: 17 dic 2026 (pedido tras la pregunta 31 del examen 6: en el póster de la arquitectura no se veía dónde se aplica Policy).
